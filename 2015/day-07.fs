@@ -1,4 +1,4 @@
-module aoc2015.day_07
+module AdventOfCode.``2015``.``07``
 
 #if INTERACTIVE
 #load @"..\Lib\references.fsx"
@@ -9,8 +9,10 @@ open FsUnit.Xunit
 open Xunit
 open System.Text.RegularExpressions
 open System
+open Xunit.Abstractions
+open AdventOfCode.Lib
 
-let source = File.load 07
+let source = File.load 7
 
 
 let data =
@@ -49,32 +51,37 @@ let parse memory line =
     | Rx "^NOT (\w+) -> (\w+)" [ Wire memory a; b ] -> Map.add b (~~~a) memory |> Some
     | _ -> None
 
-let rec update memory i (lines : System.Collections.Generic.List<string>) =
-    if lines.Count = 0 
-    then memory
-    else 
-        match parse memory lines.[i] with 
-        | None -> update memory (i+1) lines
-        | Some mem -> 
+let rec update memory i (lines: System.Collections.Generic.List<string>) =
+    if lines.Count = 0 then
+        memory
+    else
+        match parse memory lines.[i] with
+        | None -> update memory (i + 1) lines
+        | Some mem ->
             lines.RemoveAt i
             update mem 0 lines
 
 
-[<Fact>]
-let ``have source file`` () =
-    source |> Seq.isEmpty |> should equal false
+type Test(output: ITestOutputHelper) =
+    [<Fact>]
+    let ``have source file`` () = source |> should not' (equal "")
 
-[<Fact>]
-let ``puzzle 1 is correct`` () =
-    let lines = System.Collections.Generic.List<string>(source) 
-    update Map.empty 0 lines
-    |> Map.find "a"
-    |> should equal 3176us
+    [<Fact>]
+    let ``puzzle 1 is correct`` () =
+        let lines =
+            System.Collections.Generic.List<string>(source)
 
-[<Fact>]
-let ``puzzle 2 is correct`` () =
-    let lines = System.Collections.Generic.List<string>(source) 
-    lines.[3] <- "3176 -> b"
-    update Map.empty 0 lines
-    |> Map.find "a"
-    |> should equal 14710us
+        update Map.empty 0 lines
+        |> Map.find "a"
+        |> should equal 3176us
+
+    [<Fact>]
+    let ``puzzle 2 is correct`` () =
+        let lines =
+            System.Collections.Generic.List<string>(source)
+
+        lines.[3] <- "3176 -> b"
+
+        update Map.empty 0 lines
+        |> Map.find "a"
+        |> should equal 14710us

@@ -1,4 +1,4 @@
-module aoc2020.day_12
+module AdventOfCode.``2020``.``12``
 
 #if INTERACTIVE
 #load @"..\Lib\references.fsx"
@@ -7,10 +7,10 @@ System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 
 open Xunit
 open FsUnit.Xunit
-open Strings
+open AdventOfCode.Lib.Strings
 
 
-let source = File.load 12
+let source = AdventOfCode.Lib.File.load 12
 
 
 let parse =
@@ -75,22 +75,23 @@ let navigate ship =
     | "R", i -> { ship with W = rotate ship.W i }
     | "L", i -> { ship with W = rotate ship.W -i }
 
+type Test(output: Xunit.Abstractions.ITestOutputHelper) =
+    [<Fact>]
+    let ``have source file`` () =
+        source |> Seq.isEmpty |> should equal false
 
-let ``have source file`` () =
-    source |> Seq.isEmpty |> should equal false
 
+    let ``puzzle 1 is correct`` () =
+        source
+        |> Seq.map parse
+        |> Seq.fold move ("E", 0, 0)
+        |> fun (_, x, y) -> manhattan_distance (x, y)
+        |> should equal 2280
 
-let ``puzzle 1 is correct`` () =
-    source
-    |> Seq.map parse
-    |> Seq.fold move ("E", 0, 0)
-    |> fun (_, x, y) -> manhattan_distance (x, y)
-    |> should equal 2280
-
-let ``puzzle 2 is correct`` () =
-    source
-    |> Seq.map parse
-    |> Seq.fold navigate ship
-    |> fun s -> manhattan_distance s.C
-    |> should equal 38693
-// source |> Seq.map parse
+    let ``puzzle 2 is correct`` () =
+        source
+        |> Seq.map parse
+        |> Seq.fold navigate ship
+        |> fun s -> manhattan_distance s.C
+        |> should equal 38693
+    // source |> Seq.map parse

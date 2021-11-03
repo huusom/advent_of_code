@@ -1,4 +1,4 @@
-module Y2019.D12
+module AdventOfCode.Y2019.D12
 
 open System
 

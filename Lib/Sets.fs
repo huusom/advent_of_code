@@ -1,4 +1,4 @@
-﻿module Sets
+﻿module AdventOfCode.Lib.Sets
 
 let distrib e L =
     let rec aux pre post =

@@ -1,4 +1,4 @@
-module aoc2020.day_10
+module AdventOfCode.``2020``.``10``
 
 #if INTERACTIVE
 #load @"..\Lib\references.fsx"
@@ -9,7 +9,7 @@ open FsUnit.Xunit
 open Xunit
 
 let source =
-    File.load 10 |> Seq.map (int) |> Set.ofSeq
+    AdventOfCode.Lib.File.load 10 |> Seq.map (int) |> Set.ofSeq
 
 let prep input =
     let m = Seq.max input
@@ -39,30 +39,31 @@ let to_int64 =
     | "11" -> 2L
     | _ -> 1L
 
-[<Fact>]
-let ``have source file`` () =
-    source |> Seq.isEmpty |> should equal false
+type Test(output: Xunit.Abstractions.ITestOutputHelper) =
+    [<Fact>]
+    let ``have source file`` () =
+        source |> Seq.isEmpty |> should equal false
 
-[<Fact>]
-let ``puzzle 1 is correct`` () =
-    source
-    |> prep
-    |> diffs
-    |> Seq.countBy id
-    |> Seq.map snd
-    |> Seq.reduce (*)
-    |> should equal 2210
+    [<Fact>]
+    let ``puzzle 1 is correct`` () =
+        source
+        |> prep
+        |> diffs
+        |> Seq.countBy id
+        |> Seq.map snd
+        |> Seq.reduce (*)
+        |> should equal 2210
 
-[<Fact>]
-let ``puzzle 2 is correct`` () =
-    source
-    |> prep
-    |> diffs
-    |> to_string
-    |> to_array
-    |> Seq.map to_int64
-    |> Seq.reduce (*)
-    |> should equal 7086739046912L
+    [<Fact>]
+    let ``puzzle 2 is correct`` () =
+        source
+        |> prep
+        |> diffs
+        |> to_string
+        |> to_array
+        |> Seq.map to_int64
+        |> Seq.reduce (*)
+        |> should equal 7086739046912L
 
 
 

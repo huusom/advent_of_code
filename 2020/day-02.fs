@@ -1,8 +1,8 @@
-module aoc2020.day_02
+module AdventOfCode.``2020``.``02``
 
 open FsUnit.Xunit
 open Xunit
-
+open AdventOfCode.Lib
 open System.Text.RegularExpressions
 
 #if INTERACTIVE
@@ -47,12 +47,12 @@ let puzzle_2 =
     |> Seq.filter isvalid_2
     |> Seq.length
 
+type Test(output: Xunit.Abstractions.ITestOutputHelper) =
+    [<Fact>]
+    let ``have source file`` () = source |> Seq.isEmpty |> should equal false
 
-[<Fact>]
-let ``have source file`` () = source |> Seq.isEmpty |> should equal false
+    [<Fact>]
+    let ``puzzle 1 is correct`` () = puzzle_1 |> should equal 542
 
-[<Fact>]
-let ``puzzle 1 is correct`` () = puzzle_1 |> should equal 542
-
-[<Fact>]
-let ``puzzle 2 is correct`` () = puzzle_2 |> should equal 360
+    [<Fact>]
+    let ``puzzle 2 is correct`` () = puzzle_2 |> should equal 360

@@ -1,4 +1,4 @@
-module aoc2020.day_03
+module AdventOfCode.``2020``.``03``
 
 open FsUnit.Xunit
 open Xunit
@@ -9,7 +9,7 @@ open Xunit
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 #endif
 
-let source = File.load 03 |> Seq.toArray
+let source = AdventOfCode.Lib.File.load 03 |> Seq.toArray
 
 let data =
     [| "..##......."
@@ -47,12 +47,13 @@ let puzzle_2 source =
     |> List.map (int64)
     |> List.fold (*) 1L
 
-[<Fact>]
-let ``have source file`` () =
-    source |> Seq.isEmpty |> should equal false
+type Test(output: Xunit.Abstractions.ITestOutputHelper) =
+    [<Fact>]
+    let ``have source file`` () =
+        source |> Seq.isEmpty |> should equal false
 
-[<Fact>]
-let ``puzzle 1 is correct`` () = puzzle_1 source |> should equal 223
+    [<Fact>]
+    let ``puzzle 1 is correct`` () = puzzle_1 source |> should equal 223
 
-[<Fact>]
-let ``puzzle 2 is correct`` () = puzzle_2 source |> should equal 3517401300L
+    [<Fact>]
+    let ``puzzle 2 is correct`` () = puzzle_2 source |> should equal 3517401300L

@@ -1,4 +1,4 @@
-module Y2019.D11
+module AdventOfCode.Y2019.D11
 
 open IntCode64
 

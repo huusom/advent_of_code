@@ -1,4 +1,4 @@
-module Y2019.D14
+module AdventOfCode.Y2019.D14
 
 open System
 open System.Collections.Generic
@@ -104,7 +104,7 @@ let ``result 1`` = input |> ``solve 1``
 
 let ``result 2`` = input |> ``solve 2``
 
-module Tests = 
+module AdventOfCode.Tests = 
     [<Fact>]
     let ``test 165`` =
         @"9 ORE => 2 A

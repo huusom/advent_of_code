@@ -1,4 +1,4 @@
-module aoc2020.day_09
+module AdventOfCode.``2020``.``09``
 
 open FsUnit.Xunit
 open Xunit
@@ -8,7 +8,7 @@ open Xunit
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 #endif
 
-let source = File.load 09
+let source = AdventOfCode.Lib.File.load 09
 
 let pairs line =
     let l = Array.length line - 1
@@ -50,15 +50,16 @@ let search target input =
         let l = values |> List.sort
         (List.head l) + (List.last l)
 
-[<Fact>]
-let ``have source file``  =
-    source |> Seq.isEmpty |> should equal false
+type Test(output: Xunit.Abstractions.ITestOutputHelper) =
+    [<Fact>]
+    let ``have source file``  =
+        source |> Seq.isEmpty |> should equal false
 
-[<Fact>]
-let ``puzzle 1 is correct``  =
-    source |> find 25 |> should equal 14360655
+    [<Fact>]
+    let ``puzzle 1 is correct``  =
+        source |> find 25 |> should equal 14360655
 
-[<Fact>]
-let ``puzzle 2 is correct``  =
-    source |> search 14360655 |> should equal 1962331
+    [<Fact>]
+    let ``puzzle 2 is correct``  =
+        source |> search 14360655 |> should equal 1962331
 

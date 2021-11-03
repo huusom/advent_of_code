@@ -1,4 +1,4 @@
-﻿module File
+﻿module AdventOfCode.Lib.File
 
 open System
 open System.IO

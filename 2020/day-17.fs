@@ -1,4 +1,4 @@
-module aoc2020.day_17
+module AdventOfCode.``17``
 
 #if INTERACTIVE
 #load @"..\Lib\references.fsx"
@@ -7,6 +7,7 @@ System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 
 open FsUnit.Xunit
 open Xunit
+open AdventOfCode.Lib
 
 let source = File.load 17
 

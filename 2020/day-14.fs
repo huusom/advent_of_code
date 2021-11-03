@@ -1,4 +1,4 @@
-module aoc2020.day_14
+module AdventOfCode.``2020``.``14``
 
 #if INTERACTIVE
 #load @"..\Lib\references.fsx"
@@ -7,6 +7,7 @@ System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 
 open FsUnit.Xunit
 open Xunit
+open AdventOfCode.Lib
 open Strings
 
 let source = File.load 14
@@ -81,28 +82,29 @@ let exec calc (m, dict) =
     | Mem (a, i) -> (m, calc i m a dict)
 
 
-[<Fact>]
-let ``have source file`` () =
-    source |> Seq.isEmpty |> should equal false
+type Test(output: Xunit.Abstractions.ITestOutputHelper) =
+    [<Fact>]
+    let ``have source file`` () =
+        source |> Seq.isEmpty |> should equal false
 
-[<Fact>]
-let ``puzzle 1 is correct`` () =
-    source
-    |> Seq.map parse
-    |> Seq.fold (exec value_mask) ("", Map.empty)
-    |> snd
-    |> Map.toSeq
-    |> Seq.map snd
-    |> Seq.reduce (+)
-    |> should equal 10885823581193L
+    [<Fact>]
+    let ``puzzle 1 is correct`` () =
+        source
+        |> Seq.map parse
+        |> Seq.fold (exec value_mask) ("", Map.empty)
+        |> snd
+        |> Map.toSeq
+        |> Seq.map snd
+        |> Seq.reduce (+)
+        |> should equal 10885823581193L
 
-[<Fact>]
-let ``puzzle 2 is correct`` () = 
-    source
-    |> Seq.map parse
-    |> Seq.fold (exec add_addresses) ("", Map.empty)
-    |> snd
-    |> Map.toSeq
-    |> Seq.map snd
-    |> Seq.reduce (+)
-    |> should equal 3816594901962L
+    [<Fact>]
+    let ``puzzle 2 is correct`` () = 
+        source
+        |> Seq.map parse
+        |> Seq.fold (exec add_addresses) ("", Map.empty)
+        |> snd
+        |> Map.toSeq
+        |> Seq.map snd
+        |> Seq.reduce (+)
+        |> should equal 3816594901962L

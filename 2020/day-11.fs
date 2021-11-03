@@ -1,4 +1,4 @@
-module aoc2015.day_11
+module AdventOfCode.``2020``.``11``
 
 #if INTERACTIVE
 #load @"..\Lib\references.fsx"
@@ -8,7 +8,7 @@ System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 open FsUnit.Xunit
 open Xunit
 
-let source = File.load 11
+let source = AdventOfCode.Lib.File.load 11
 
 let data =
     [ "L.LL.LL.LL"
@@ -106,22 +106,23 @@ let count input =
     }
     |> Seq.sum
 
-[<Fact>]
-let ``have source file`` () =
-    source |> Seq.isEmpty |> should equal false
+type Test(output: Xunit.Abstractions.ITestOutputHelper) =
+    [<Fact>]
+    let ``have source file`` () =
+        source |> Seq.isEmpty |> should equal false
 
-[<Fact>]
-let ``puzzle 1 is correct`` () =
-    source
-    |> array2D
-    |> find rule_1
-    |> count
-    |> should equal 2243
+    [<Fact>]
+    let ``puzzle 1 is correct`` () =
+        source
+        |> array2D
+        |> find rule_1
+        |> count
+        |> should equal 2243
 
-let ``puzzle 2 is correct`` () =
-    source
-    |> array2D
-    |> find rule_2
-    |> count
-    |> should equal 2027
+    let ``puzzle 2 is correct`` () =
+        source
+        |> array2D
+        |> find rule_2
+        |> count
+        |> should equal 2027
 

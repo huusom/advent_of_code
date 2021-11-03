@@ -1,17 +1,17 @@
-module aoc2020.day_07
+module AdventOfCode.``2020``.``07``
 
 open FsUnit.Xunit
 open Xunit
 
 open System.Text.RegularExpressions
-open Strings
+open AdventOfCode.Lib.Strings
 
 #if INTERACTIVE
 #load @"..\Lib\references.fsx"
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 #endif
 
-let source = File.load 07
+let source = AdventOfCode.Lib.File.load 07
 
 let rx = Regex @"(\d+) (\w+ \w+) bags?"
 
@@ -58,21 +58,22 @@ let rec calc (rules: Map<string, Map<string, int>>) (name, value) =
         value :: tl
 
 
-[<Fact>]
-let ``have source file`` () =
-    source |> Seq.isEmpty |> should equal false
+type Test(output: Xunit.Abstractions.ITestOutputHelper) =
+    [<Fact>]
+    let ``have source file`` () =
+        source |> Seq.isEmpty |> should equal false
 
-[<Fact>]
-let ``puzzle 1 is correct`` () =
-    let rules = source |> Seq.map create_rule
-    find rules "shiny gold"
-    |> Seq.length
-    |> should equal 197
+    [<Fact>]
+    let ``puzzle 1 is correct`` () =
+        let rules = source |> Seq.map create_rule
+        find rules "shiny gold"
+        |> Seq.length
+        |> should equal 197
 
-[<Fact>]
-let ``puzzle 2 is correct`` () = 
-    let rules = source |> Seq.map create_rule |> Map.ofSeq
-    calc rules ("shiny gold", 1)
-    |> List.tail
-    |> List.sum
-    |> should equal 85324
+    [<Fact>]
+    let ``puzzle 2 is correct`` () = 
+        let rules = source |> Seq.map create_rule |> Map.ofSeq
+        calc rules ("shiny gold", 1)
+        |> List.tail
+        |> List.sum
+        |> should equal 85324

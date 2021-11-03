@@ -1,9 +1,9 @@
-module aoc2019.day_03
+module AdventOfCode.``2019``.``03``
 
 open FsUnit.Xunit
 open Xunit
-open Strings
-open IntCode
+open AdventOfCode.Lib.Strings
+open AdventOfCode.IntCode
 
 #if INTERACTIVE
 #load @"..\Lib\references.fsx"
@@ -60,53 +60,53 @@ let second a b =
     |> Seq.map count
     |> Seq.min
 
+type Test(output: Xunit.Abstractions.ITestOutputHelper) =
+    [<Theory>]
+    [<InlineData("R75,D30,R83,U83,L12,D49,R71,U7,L72", "U62,R66,U55,R34,D71,R55,D58,R83", 159)>]
+    [<InlineData("R98,U47,R26,D63,R33,U87,L62,D20,R33,U53,R51", "U98,R91,D20,R16,D67,R40,U7,R15,U6,R7", 135)>]
+    let testFirst (line1, line2, expected) =
+        let l1 =
+            line1
+            |> tokenize
+            |> forward
 
-[<Theory>]
-[<InlineData("R75,D30,R83,U83,L12,D49,R71,U7,L72", "U62,R66,U55,R34,D71,R55,D58,R83", 159)>]
-[<InlineData("R98,U47,R26,D63,R33,U87,L62,D20,R33,U53,R51", "U98,R91,D20,R16,D67,R40,U7,R15,U6,R7", 135)>]
-let testFirst (line1, line2, expected) =
-    let l1 =
-        line1
-        |> tokenize
-        |> forward
+        let l2 =
+            line2
+            |> tokenize
+            |> forward
 
-    let l2 =
-        line2
-        |> tokenize
-        |> forward
+        Assert.Equal(expected, first l1 l2)
 
-    Assert.Equal(expected, first l1 l2)
+    [<Theory>]
+    [<InlineData("R75,D30,R83,U83,L12,D49,R71,U7,L72", "U62,R66,U55,R34,D71,R55,D58,R83", 610)>]
+    [<InlineData("R98,U47,R26,D63,R33,U87,L62,D20,R33,U53,R51", "U98,R91,D20,R16,D67,R40,U7,R15,U6,R7", 410)>]
+    let testSecond (line1, line2, expected) =
+        let l1 =
+            line1
+            |> tokenize
+            |> forward
 
-[<Theory>]
-[<InlineData("R75,D30,R83,U83,L12,D49,R71,U7,L72", "U62,R66,U55,R34,D71,R55,D58,R83", 610)>]
-[<InlineData("R98,U47,R26,D63,R33,U87,L62,D20,R33,U53,R51", "U98,R91,D20,R16,D67,R40,U7,R15,U6,R7", 410)>]
-let testSecond (line1, line2, expected) =
-    let l1 =
-        line1
-        |> tokenize
-        |> forward
+        let l2 =
+            line2
+            |> tokenize
+            |> forward
 
-    let l2 =
-        line2
-        |> tokenize
-        |> forward
+        Assert.Equal(expected, second l1 l2)
 
-    Assert.Equal(expected, second l1 l2)
+    [<Theory>]
+    [<InlineData(1626, 27330)>]
+    let solve (expectedFirst, expectedSecond) =
+        let lines = AdventOfCode.Lib.File.load 3 |> Seq.toArray
 
-[<Theory>]
-[<InlineData(1626, 27330)>]
-let solve (expectedFirst, expectedSecond) =
-    let lines = File.load 3 |> Seq.toArray
+        let l1 =
+            lines.[0]
+            |> tokenize
+            |> forward
 
-    let l1 =
-        lines.[0]
-        |> tokenize
-        |> forward
+        let l2 =
+            lines.[1]
+            |> tokenize
+            |> forward
 
-    let l2 =
-        lines.[1]
-        |> tokenize
-        |> forward
-
-    Assert.Equal(expectedFirst, first l1 l2)
-    Assert.Equal(expectedSecond, second l1 l2)
+        Assert.Equal(expectedFirst, first l1 l2)
+        Assert.Equal(expectedSecond, second l1 l2)

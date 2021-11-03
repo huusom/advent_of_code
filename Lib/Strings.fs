@@ -1,4 +1,4 @@
-﻿module Strings
+﻿module AdventOfCode.Lib.Strings
 
 open System.Text.RegularExpressions
 

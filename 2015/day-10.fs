@@ -1,4 +1,4 @@
-module aoc2015.day_10
+module AdventOfCode.``2015``.``10``
 
 #if INTERACTIVE
 #load @"..\Lib\references.fsx"
@@ -8,7 +8,8 @@ System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 open FsUnit.Xunit
 open Xunit
 open System.Text.RegularExpressions
-
+open Xunit.Abstractions
+open AdventOfCode.Lib
 
 let source = File.load 10
 
@@ -32,17 +33,16 @@ let rec find_1 s =
     | 0 -> String.length s
     | n -> find_1 (look_and_say s) (n - 1)
 
-
-[<Fact>]
-let ``have source file`` () =
-    source |> Seq.isEmpty |> should equal false
-
-
-[<Fact>]
-let ``puzzle 1 is correct`` () =
-    find_1 "1321131112" 40 |> should equal 492982
+type Test(output: ITestOutputHelper) =
+    [<Fact>]
+    let ``have source file`` () = source |> should not' (equal "")
 
 
-[<Fact>]
-let ``puzzle 2 is correct`` () =
-    find_1 "1321131112" 40 |> should equal 1321131112
+    [<Fact>]
+    let ``puzzle 1 is correct`` () =
+        find_1 "1321131112" 40 |> should equal 492982
+
+
+    [<Fact>]
+    let ``puzzle 2 is correct`` () =
+        find_1 "1321131112" 40 |> should equal 1321131112

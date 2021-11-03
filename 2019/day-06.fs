@@ -1,4 +1,4 @@
-module aoc2019.day_06
+module AdventOfCode.``2019``.``06``
 
 open FsUnit.Xunit
 open Xunit
@@ -9,10 +9,7 @@ open Xunit
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 #endif
 
-let source = File.load 06 
-
-[<Fact>]
-let ``have source file`` () =  source |> should not' (equal Seq.empty)
+let source = AdventOfCode.Lib.File.load 06 
 
 let toOrbit (s: string) =
     match s.IndexOf(')') with
@@ -62,13 +59,18 @@ let second source =
     let common = commonOrbit toYou toSan
     (indexOf toYou common) + (indexOf toSan common)
 
-[<Theory>]
-[<InlineData("COM)B B)C C)D D)E E)F B)G G)H D)I E)J J)K K)L", 42)>]
-let testFirst (source: string, expected) =
-    let actual = source.Split([| ' ' |], System.StringSplitOptions.RemoveEmptyEntries) |> first
-    Assert.Equal(expected, actual)
+type Test(output: Xunit.Abstractions.ITestOutputHelper) =
+    [<Fact>]
+    let ``have source file`` () =  source |> should not' (equal Seq.empty)
 
-[<Fact(Skip = "Long runtime")>]
-let evaluate() = 
-    Assert.Equal(251208, first source)
-    Assert.Equal(397, second source)
+
+    [<Theory>]
+    [<InlineData("COM)B B)C C)D D)E E)F B)G G)H D)I E)J J)K K)L", 42)>]
+    let testFirst (source: string, expected) =
+        let actual = source.Split([| ' ' |], System.StringSplitOptions.RemoveEmptyEntries) |> first
+        Assert.Equal(expected, actual)
+
+    [<Fact(Skip = "Long runtime")>]
+    let evaluate() = 
+        Assert.Equal(251208, first source)
+        Assert.Equal(397, second source)

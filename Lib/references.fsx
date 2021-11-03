@@ -1,5 +1,5 @@
 ﻿#r "nuget: xunit, version=2.4.1"
-#r "nuget: FsUnit.xUnit, version=4.0.2"
+#r "nuget: FsUnit.xUnit, version=4.0.7"
 
 #load "File.fs"
 #load "Strings.fs"

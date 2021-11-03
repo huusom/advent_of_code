@@ -17,6 +17,8 @@ Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "2019", "2019\2019.fsproj", 
 EndProject
 Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "2020", "2020\2020.fsproj", "{3C0241D3-B3FD-4397-A925-78C0D0EBCD6A}"
 EndProject
+Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "2021", "2021\2021.fsproj", "{58917C3C-E931-427B-9272-8CBEDAAF382D}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -111,6 +113,18 @@ Global
 		{3C0241D3-B3FD-4397-A925-78C0D0EBCD6A}.Release|x64.Build.0 = Release|Any CPU
 		{3C0241D3-B3FD-4397-A925-78C0D0EBCD6A}.Release|x86.ActiveCfg = Release|Any CPU
 		{3C0241D3-B3FD-4397-A925-78C0D0EBCD6A}.Release|x86.Build.0 = Release|Any CPU
+		{58917C3C-E931-427B-9272-8CBEDAAF382D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{58917C3C-E931-427B-9272-8CBEDAAF382D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{58917C3C-E931-427B-9272-8CBEDAAF382D}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{58917C3C-E931-427B-9272-8CBEDAAF382D}.Debug|x64.Build.0 = Debug|Any CPU
+		{58917C3C-E931-427B-9272-8CBEDAAF382D}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{58917C3C-E931-427B-9272-8CBEDAAF382D}.Debug|x86.Build.0 = Debug|Any CPU
+		{58917C3C-E931-427B-9272-8CBEDAAF382D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{58917C3C-E931-427B-9272-8CBEDAAF382D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{58917C3C-E931-427B-9272-8CBEDAAF382D}.Release|x64.ActiveCfg = Release|Any CPU
+		{58917C3C-E931-427B-9272-8CBEDAAF382D}.Release|x64.Build.0 = Release|Any CPU
+		{58917C3C-E931-427B-9272-8CBEDAAF382D}.Release|x86.ActiveCfg = Release|Any CPU
+		{58917C3C-E931-427B-9272-8CBEDAAF382D}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -1,8 +1,8 @@
-module aoc2020.day_16
+module AdventOfCode.``16``
 
 open FsUnit.Xunit
 open Xunit
-
+open AdventOfCode.Lib
 
 #if INTERACTIVE
 #load @"..\Lib\references.fsx"

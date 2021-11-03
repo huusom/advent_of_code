@@ -1,4 +1,4 @@
-module Y2019.D10
+module AdventOfCode.Y2019.D10
 
 let create_map size source =
     source

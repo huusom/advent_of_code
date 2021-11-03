@@ -1,4 +1,4 @@
-module IntCode
+module AdventOfCode.IntCode
 
 type sz = int
 
@@ -56,7 +56,7 @@ module Term =
         |> Queue
 
 module Op =
-    open Strings
+    open AdventOfCode.Lib.Strings
 
     let map str = str |> Seq.rev |> Seq.toList
 
@@ -74,7 +74,7 @@ module Op =
         | _ -> UNK
 
 module Program =
-    open Strings
+    open AdventOfCode.Lib.Strings
 
     let load (input: string) =
         { M = input.Split(',') |> Array.map (int)

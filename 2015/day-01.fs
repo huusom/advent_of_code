@@ -1,8 +1,9 @@
-module aoc2015.day_01
+module AdventOfCode.``2015``.``01``
 
 open Xunit
 open FsUnit.Xunit
-
+open Xunit.Abstractions
+open AdventOfCode.Lib
 
 #if INTERACTIVE
 #load @"..\Lib\references.fsx"
@@ -13,14 +14,16 @@ let source = File.load 1 |> Seq.head
 
 let puzzle_1 =
     source
-    |> Seq.map (function
+    |> Seq.map
+        (function
         | '(' -> 1
         | _ -> -1)
     |> Seq.sum
 
 let puzzle_2 =
     source
-    |> Seq.map (function
+    |> Seq.map
+        (function
         | '(' -> 1
         | _ -> -1)
     |> Seq.scan (+) 0
@@ -28,12 +31,12 @@ let puzzle_2 =
     |> Seq.length
 
 
-[<Fact>]
-[<Trait("Category", "2015")>]
-let ``have source file`` () =  source |> should not' (equal "")
+type Test(output: ITestOutputHelper) =
+    [<Fact>]
+    let ``have source file`` () = source |> should not' (equal "")
 
-[<Fact>]
-let ``puzzle 1 is correct`` () = puzzle_1 |> should equal 74
+    [<Fact>]
+    let ``puzzle 1 is correct`` () = puzzle_1 |> should equal 74
 
-[<Fact>]
-let ``puzzle 2 is correct`` () = puzzle_2 |> should equal 1795
+    [<Fact>]
+    let ``puzzle 2 is correct`` () = puzzle_2 |> should equal 1795

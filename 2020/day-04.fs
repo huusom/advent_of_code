@@ -1,17 +1,17 @@
-module aoc2020.day_04
+module AdventOfCode.``2020``.``04``
 
 open FsUnit.Xunit
 open Xunit
 
 open System.Text.RegularExpressions
-open Strings
+open AdventOfCode.Lib.Strings
 
 #if INTERACTIVE
 #load @"..\Lib\references.fsx"
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 #endif
 
-let source = File.load 4
+let source = AdventOfCode.Lib.File.load 4
 
 let add map (token:string) =
     let kv = token |> split ':'
@@ -51,24 +51,24 @@ let is_valid_1 map =
 
 let is_valid_2 = Map.toSeq >> Seq.forall rules
 
+type Test(output: Xunit.Abstractions.ITestOutputHelper) =
+    [<Fact>]
+    let ``have source file`` () =
+        source |> Seq.isEmpty |> should equal false
 
-[<Fact>]
-let ``have source file`` () =
-    source |> Seq.isEmpty |> should equal false
+    [<Fact>]
+    let ``puzzle 1 is correct`` () =
+        source
+        |> Seq.fold parse []
+        |> Seq.filter is_valid_1
+        |> Seq.length
+        |> should equal 233
 
-[<Fact>]
-let ``puzzle 1 is correct`` () =
-    source
-    |> Seq.fold parse []
-    |> Seq.filter is_valid_1
-    |> Seq.length
-    |> should equal 233
-
-[<Fact>]
-let ``puzzle 2 is correct`` () =
-    source
-    |> Seq.fold parse []
-    |> Seq.filter is_valid_1
-    |> Seq.filter is_valid_2
-    |> Seq.length
-    |> should equal 111
+    [<Fact>]
+    let ``puzzle 2 is correct`` () =
+        source
+        |> Seq.fold parse []
+        |> Seq.filter is_valid_1
+        |> Seq.filter is_valid_2
+        |> Seq.length
+        |> should equal 111

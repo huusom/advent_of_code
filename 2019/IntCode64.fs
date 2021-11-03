@@ -1,4 +1,4 @@
-module IntCode64
+module AdventOfCode.IntCode64
 
 open System.Collections.Generic
 

@@ -1,16 +1,18 @@
-module aoc2015.day_06
+module AdventOfCode.``2015``.``06``
 
 open FsUnit.Xunit
 open Xunit
 
 open System.Text.RegularExpressions
+open Xunit.Abstractions
+open AdventOfCode.Lib
 
 #if INTERACTIVE
 #load @"..\Lib\references.fsx"
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 #endif
 
-let source = File.load 06
+let source = File.load 6
 
 type Instruction =
     | Off
@@ -20,7 +22,10 @@ type Instruction =
 
 let tokenize line =
     Regex
-        .Match(line, @"(turn on|turn off|toggle) (\d+),(\d+) through (\d+),(\d+)")
+        .Match(
+            line,
+            @"(turn on|turn off|toggle) (\d+),(\d+) through (\d+),(\d+)"
+        )
         .Groups
     |> Seq.cast<Group>
     |> Seq.skip 1
@@ -66,24 +71,24 @@ let scanner_2 array (x, y, w, h, i) =
     array
 
 
-[<Fact>]
-let ``have source file`` () =
-    source |> Seq.isEmpty |> should equal false
+type Test(output: ITestOutputHelper) =
+    [<Fact>]
+    let ``have source file`` () = source |> should not' (equal "")
 
 
-[<Fact>]
-let ``puzzle 1 is correct`` () =
-    source
-    |> Seq.map (tokenize >> parse)
-    |> Seq.fold scanner_1 (Array2D.create 1000 1000 0)
-    |> count
-    |> should equal 569999
+    [<Fact>]
+    let ``puzzle 1 is correct`` () =
+        source
+        |> Seq.map (tokenize >> parse)
+        |> Seq.fold scanner_1 (Array2D.create 1000 1000 0)
+        |> count
+        |> should equal 569999
 
 
-[<Fact>]
-let ``puzzle 2 is correct`` () =
-    source
-    |> Seq.map (tokenize >> parse)
-    |> Seq.fold scanner_2 (Array2D.create 1000 1000 0)
-    |> count
-    |> should equal 17836115
+    [<Fact>]
+    let ``puzzle 2 is correct`` () =
+        source
+        |> Seq.map (tokenize >> parse)
+        |> Seq.fold scanner_2 (Array2D.create 1000 1000 0)
+        |> count
+        |> should equal 17836115

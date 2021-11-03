@@ -1,10 +1,10 @@
-module aoc2019.day_09
+module AdventOfCode.``2019``.``09``
 
 open FsUnit.Xunit
 open Xunit
 
 open Xunit.Abstractions
-open IntCode64
+open AdventOfCode.IntCode64
 
 #if INTERACTIVE
 #load @"..\Lib\references.fsx"
@@ -39,7 +39,7 @@ type Tests(helper: ITestOutputHelper) =
         let prg = 
             Program.run
                 { Program.Empty with
-                    Memory = File.text 9 |> Program.load
+                    Memory = AdventOfCode.Lib.File.text 9 |> Program.load
                     Term = Term.createBufferTerm (Seq.singleton 1L) }
 
         for x in prg.Term.Output do
@@ -52,7 +52,7 @@ type Tests(helper: ITestOutputHelper) =
         let prg = 
             Program.run
                 { Program.Empty with
-                    Memory = File.text 9 |> Program.load
+                    Memory = AdventOfCode.Lib.File.text 9 |> Program.load
                     Term = Term.createBufferTerm (Seq.singleton 2L) }
 
         for x in prg.Term.Output do

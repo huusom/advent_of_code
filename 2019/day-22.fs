@@ -1,26 +1,26 @@
-module aoc2019.day_22
-
-open FsUnit.Xunit
-open Xunit
-
+module AdventOfCode.``2019``.``22``
 
 #if INTERACTIVE
 #load @"..\Lib\references.fsx"
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 #endif
 
-let source = File.load 22 
+open FsUnit.Xunit
+open Xunit
 
-let puzzle_1 = 0
+let source = AdventOfCode.Lib.File.load 22
 
-let puzzle_2 = 0
+let puzzle_1 () = 0
 
+let puzzle_2 () = 0
 
+type Test(output: Xunit.Abstractions.ITestOutputHelper) =
+    [<Fact(Skip = "Not Yet!")>]
+    let ``have source file`` () = source |> should not' (be None)
 
-let ``have source file`` () =  source |> should not' (be None)
+    [<Fact(Skip = "Not Yet!")>]
+    let ``puzzle 1 is correct`` () = puzzle_1 () |> should not' (equal 0)
 
+    [<Fact(Skip = "Not Yet!")>]
+    let ``puzzle 2 is correct`` () = puzzle_2 () |> should not' (equal 0)
 
-let ``puzzle 1 is correct`` () = puzzle_1 |> should equal 0
-
-
-let ``puzzle 2 is correct`` () = puzzle_2 |> should equal 0

@@ -1,25 +1,26 @@
-module advent_of_code_{year}.day_{day}
-
-open Xunit
-
+module AdventOfCode.``{year}``.``{day}``
 
 #if INTERACTIVE
 #load @"..\Lib\references.fsx"
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 #endif
 
-let source = Input.load {day} 
+open FsUnit.Xunit
+open Xunit
+open AdventOfCode.Lib
 
-let puzzle_1 = 0
+let source = File.load {day}
 
-let puzzle_2 = 0
+let puzzle_1 () = 0
 
+let puzzle_2 () = 0
 
-[<Fact>]
-let ``have source file`` () = source |> Option.IsSome |> Assert.True
+type Test(output: Xunit.Abstractions.ITestOutputHelper) =
+    [<Fact(Skip = "Not Yet!")>]
+    let ``have source file`` () = source |> should not' (be None)
 
-[<Fact>]
-let ``puzzle 1 is correct`` () = Assert.NotEqual(puzzle_1, 0)
+    [<Fact(Skip = "Not Yet!")>]
+    let ``puzzle 1 is correct`` () = puzzle_1 () |> should not' (equal 0)
 
-[<Fact>]
-let ``puzzle 2 is correct`` () = Assert.NotEqual(puzzle_2, 0)
+    [<Fact(Skip = "Not Yet!")>]
+    let ``puzzle 2 is correct`` () = puzzle_2 () |> should not' (equal 0)
