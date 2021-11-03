@@ -8,6 +8,7 @@ open System.Text
 open System.Security.Cryptography
 open Xunit.Abstractions
 open AdventOfCode.Lib
+open FSharp.Collections.ParallelSeq
 
 #if INTERACTIVE
 #load @"..\Lib\references.fsx"
@@ -18,14 +19,14 @@ let source = File.text 4
 
 let md5 = MD5.Create()
 
-let hash (s: string) =
-    Encoding.UTF8.GetBytes s
+let startsWith prefix line = (line : string).StartsWith(prefix:string)
+
+let hash n = 
+    sprintf "%s%i" source n
+    |> Encoding.UTF8.GetBytes
     |> md5.ComputeHash
     |> BitConverter.ToString
 
-let is_match secret prefix i =
-    (sprintf "%s%i" secret i |> hash)
-        .StartsWith(prefix: string)
 
 type Test(output: ITestOutputHelper) =
 
@@ -33,16 +34,16 @@ type Test(output: ITestOutputHelper) =
     let ``have source file`` () =
         source |> Seq.isEmpty |> should equal false
 
-
     [<Fact>]
     let ``puzzle 1 is correct`` () =
-        seq { 0 .. 10000000 }
-        |> Seq.find (is_match source "00-00-0")
+        [| 0 .. 10000000 |]
+        |> Seq.find (hash >> startsWith "00-00-0")
         |> should equal 282749
 
 
-    [<Fact>]
+    [<Fact(Skip = "Long running time.")>]
     let ``puzzle 2 is correct`` () =
-        seq { 0 .. 10000000 }
-        |> Seq.tryFind (is_match source "00-00-00")
-        |> should equal (Some 9962624)
+        [| 0 .. 10000000 |]
+        |> Seq.find (hash >> startsWith "00-00-00")
+        |> should equal 9962624
+
