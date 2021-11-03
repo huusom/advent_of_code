@@ -8,7 +8,6 @@ open System.Text
 open System.Security.Cryptography
 open Xunit.Abstractions
 open AdventOfCode.Lib
-open FSharp.Collections.ParallelSeq
 
 #if INTERACTIVE
 #load @"..\Lib\references.fsx"
@@ -31,7 +30,7 @@ let hash n =
 type Test(output: ITestOutputHelper) =
 
     [<Fact>]
-    let ``have source file`` () =
+    let ``have sourcefile`` () =
         source |> Seq.isEmpty |> should equal false
 
     [<Fact>]

@@ -1,12 +1,11 @@
 [CmdletBinding()]
 param (
-    # Parameter help description
-    [Parameter()]
-    [int]
-    $Day = [datetime]::Now.Day,
     [Parameter()]
     [int]
     $Year = [datetime]::Now.Year,
+    [Parameter()]
+    [int]
+    $Day = [datetime]::Now.Day,
     [Parameter()]
     [Alias("PSPath")]
     [ValidateNotNullOrEmpty()]
@@ -34,7 +33,8 @@ $result = Invoke-WebRequest -ur $uri -WebSession $session -SkipHttpErrorCheck
 
 if ($result.StatusCode -eq 200) {
     Write-Host "Writing $uri to $path"
-    Set-Content -Path $path ($result.Content.Trim())
+    $content = $result.Content.TrimEnd()
+    Set-Content -Path $path -Value $content -NoNewline
 } else {
     Write-Host "Could not download $uri"
 }

@@ -18,6 +18,7 @@ let move (x, y) =
     | '>' -> (x + 1, y)
     | '<' -> (x - 1, y)
     | 'v' -> (x, y - 1)
+    | _ -> failwith "Huh?"
 
 
 let calc input = input |> Seq.scan move (0, 0)

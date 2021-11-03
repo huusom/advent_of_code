@@ -1,8 +1,8 @@
 module AdventOfCode.``2015``.``09``
 
 #if INTERACTIVE
-#load @"..\Lib\references.fsx"
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
+#load @"..\Lib\references.fsx"
 #endif
 
 open FsUnit.Xunit
@@ -13,49 +13,49 @@ open AdventOfCode.Lib.Strings
 
 let source = File.load 9
 
+let data =
+    @"London to Dublin = 464
+London to Belfast = 518
+Dublin to Belfast = 141"
+    |> Strings.split '\n'
+
 let parse =
     function
-    | Rx "(\w+) to (\w+) = (\d+)" [ f; t; d ] -> ((f, t), (int d))
+    | Rx "(\w+) to (\w+) = (\d+)" [ f; t; d ] ->
+        seq {
+            ((f, t), (int d))
+            ((t, f), (int d))
+        }
+    | _ -> failwith "Huh?"
 
-let find routes (f, t) =
-    let v = Map.tryFind (f, t) routes
+let routes input =
+    input |> Seq.map parse |> Seq.concat |> Map.ofSeq
 
-    if Option.isSome v then
-        v
-    else
-        Map.tryFind (t, f) routes
-
-let add a b =
-    match (a, b) with
-    | None, _
-    | _, None -> None
-    | (Some a'), (Some b') -> Some(a' + b')
-
-let cost routes path =
-    match path
-          |> Seq.pairwise
-          |> Seq.map (find routes)
-          |> Seq.reduce add
-        with
-    | None -> None
-    | Some c -> Some(path, c)
-
-let routes = source |> Seq.map parse |> Map.ofSeq
-
-let planets =
-    seq {
-        for ((a, b), _) in (Map.toSeq routes) do
-            yield a
-            yield b
-    }
+let paths map =
+    map
+    |> Map.toSeq
+    |> Seq.map (fst >> fst)
     |> Seq.distinct
     |> Seq.toList
-
-let paths =
-    planets
     |> Sets.perms
-    |> Seq.choose (cost routes)
-    |> Seq.cache
+
+let add a b =
+    match a, b with
+    | None, _
+    | _, None -> None
+    | (Some x), (Some y) -> Some(x + y)
+
+let cost prices trip =
+    trip
+    |> Seq.pairwise
+    |> Seq.map (fun t -> Map.tryFind t prices)
+    |> Seq.fold add (Some 0)
+
+
+let find f data =
+    let prices = data |> routes
+    prices |> paths |> Seq.choose (cost prices) |> f
+
 
 type Test(output: ITestOutputHelper) =
     [<Fact>]
@@ -63,8 +63,8 @@ type Test(output: ITestOutputHelper) =
 
     [<Fact>]
     let ``puzzle 1 is correct`` () =
-        paths |> Seq.minBy snd |> should equal 141
+        source |> find Seq.min |> should equal 141
 
     [<Fact>]
     let ``puzzle 2 is correct`` () =
-        paths |> Seq.maxBy snd |> should equal 736
+        source |> find Seq.max |> should equal 736
