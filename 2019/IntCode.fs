@@ -56,7 +56,7 @@ module Term =
         |> Queue
 
 module Op =
-    open AdventOfCode.Lib.Strings
+    open AdventOfCode.Lib
 
     let map str = str |> Seq.rev |> Seq.toList
 
@@ -74,7 +74,6 @@ module Op =
         | _ -> UNK
 
 module Program =
-    open AdventOfCode.Lib.Strings
 
     let load (input: string) =
         { M = input.Split(',') |> Array.map (int)

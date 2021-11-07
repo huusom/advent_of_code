@@ -1,4 +1,4 @@
-module AdventOfCode.``19``
+module AdventOfCode.``2020``.``19``
 
 #if INTERACTIVE
 #load @"..\Lib\references.fsx"
@@ -7,9 +7,7 @@ System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 
 
 open FsUnit.Xunit
-open Xunit
 open AdventOfCode.Lib
-open Strings
 
 let source = File.load 19 |> Seq.toList
 
@@ -38,7 +36,7 @@ let data =
 
 let parse input =
     input
-    |> List.map (Strings.split ':')
+    |> List.map (split ':')
     |> List.map (fun a -> a.[0], a.[1])
     |> Map.ofList
 
@@ -53,13 +51,13 @@ let rec apply rules token =
         | Rx "(\d+) (\d+) \| (\d+) (\d+)" lst ->
             lst
             |> List.map (apply rules)
-            |> fun [ a; b; c; d ] -> sprintf "(?:%s%s|%s%s)" a b c d
+            |> function [ a; b; c; d ] -> sprintf "(?:%s%s|%s%s)" a b c d | _ -> failwith "Huh?"
         | Rx "(\d+) (\d+)" lst -> lst |> List.map (apply rules) |> String.concat ""
         | _ -> r
 
 let eval rules =
     Map.find "0" rules
-    |> Strings.split ' '
+    |> split ' '
     |> Seq.map (apply rules)
     |> String.concat ""
 

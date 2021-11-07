@@ -43,6 +43,6 @@ type Test(output: ITestOutputHelper) =
         find_1 "1321131112" 40 |> should equal 492982
 
 
-    [<Fact>]
+    [<Fact(Skip = "Long running")>]
     let ``puzzle 2 is correct`` () =
         find_1 "1321131112" 50 |> should equal 6989950

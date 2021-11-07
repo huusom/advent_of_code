@@ -1,4 +1,6 @@
-﻿module AdventOfCode.Lib.Strings
+﻿
+[<AutoOpen>]
+module AdventOfCode.Lib.Text
 
 open System.Text.RegularExpressions
 
@@ -33,3 +35,10 @@ let (|Rx|_|) pattern input =
 
 let (/.) s i = substrings i s
 let (=~) i p = Regex.IsMatch(i, p)
+
+
+module Ascii = 
+    let add (c:char) (b:byte) = b + (byte c)
+    let sub (c:char) (b:byte) = b - (byte c)
+    let byteify (text : string) = System.Text.Encoding.ASCII.GetBytes text
+    let stringify (bytes : byte []) = System.Text.Encoding.ASCII.GetString (bytes)

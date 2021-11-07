@@ -2,7 +2,7 @@ module AdventOfCode.``2019``.``03``
 
 open FsUnit.Xunit
 open Xunit
-open AdventOfCode.Lib.Strings
+open AdventOfCode.Lib
 open AdventOfCode.IntCode
 
 #if INTERACTIVE
