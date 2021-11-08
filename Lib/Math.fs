@@ -21,6 +21,9 @@ let rec gcd =
 
 let lcm a b = (a * b) / gcd (a, b)
 
+let div a b = (a / b), (a % b)
+
+
 module BaseN = 
     let add r a b = 
         let a' = Array.length a
