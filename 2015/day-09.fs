@@ -9,7 +9,6 @@ open FsUnit.Xunit
 open Xunit
 open Xunit.Abstractions
 open AdventOfCode.Lib
-open AdventOfCode.Lib.Strings
 
 let source = File.load 9
 
@@ -17,7 +16,7 @@ let data =
     @"London to Dublin = 464
 London to Belfast = 518
 Dublin to Belfast = 141"
-    |> Strings.split '\n'
+    |> split '\n'
 
 let parse =
     function
@@ -37,7 +36,7 @@ let paths map =
     |> Seq.map (fst >> fst)
     |> Seq.distinct
     |> Seq.toList
-    |> Sets.perms
+    |> Math.perms
 
 let add a b =
     match a, b with

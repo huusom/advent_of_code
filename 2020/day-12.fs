@@ -7,7 +7,7 @@ System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 
 open Xunit
 open FsUnit.Xunit
-open AdventOfCode.Lib.Strings
+open AdventOfCode.Lib
 
 
 let source = AdventOfCode.Lib.File.load 12
@@ -74,6 +74,8 @@ let navigate ship =
               C = ship.C ++ (ship.W +* i) }
     | "R", i -> { ship with W = rotate ship.W i }
     | "L", i -> { ship with W = rotate ship.W -i }
+    | _ -> failwith "Huh?"
+
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
     [<Fact>]

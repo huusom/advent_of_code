@@ -4,7 +4,7 @@ open FsUnit.Xunit
 open Xunit
 
 open System.Text.RegularExpressions
-open AdventOfCode.Lib.Strings
+open AdventOfCode.Lib
 
 #if INTERACTIVE
 #load @"..\Lib\references.fsx"

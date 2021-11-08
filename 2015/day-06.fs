@@ -37,6 +37,8 @@ let parse =
     | "turn off" :: a :: b :: c :: d :: _ -> (int a, int b, int c, int d, Off)
     | "turn on" :: a :: b :: c :: d :: _ -> (int a, int b, int c, int d, On)
     | "toggle" :: a :: b :: c :: d :: _ -> (int a, int b, int c, int d, Toggle)
+    | _ -> failwith "Huh?"
+
 
 let count (array: int [,]) =
     seq {

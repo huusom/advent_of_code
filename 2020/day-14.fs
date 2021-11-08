@@ -8,7 +8,6 @@ System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 open FsUnit.Xunit
 open Xunit
 open AdventOfCode.Lib
-open Strings
 
 let source = File.load 14
 

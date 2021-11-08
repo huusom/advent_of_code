@@ -1,9 +1,11 @@
 module AdventOfCode.``2015``.``12``
-
 #if INTERACTIVE
-#load @"..\Lib\references.fsx"
+
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
+
+#load @"..\Lib\references.fsx"
 #endif
+
 
 open FsUnit.Xunit
 open Xunit

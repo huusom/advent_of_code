@@ -3,9 +3,10 @@
     <TargetFramework>net5.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
+    <None Include="Sandbox.fsx" />
     <Compile Include="File.fs" />
-    <Compile Include="Strings.fs" />
-    <Compile Include="Sets.fs" />
+    <Compile Include="Text.fs" />
+    <Compile Include="Math.fs" />
     <None Include="references.fsx" />
   </ItemGroup>
   <ItemGroup>

@@ -3,6 +3,6 @@
 #r "nuget: FSharp.Collections.ParallelSeq, version=1.2.0"
 
 #load "File.fs"
-#load "Strings.fs"
-#load "Sets.fs"
+#load "Text.fs"
+#load "Math.fs"
 

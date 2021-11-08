@@ -1,4 +1,4 @@
-﻿module AdventOfCode.Lib.Sets
+﻿module AdventOfCode.Lib.Math
 
 let distrib e L =
     let rec aux pre post =
@@ -20,3 +20,16 @@ let rec gcd =
     | (a, b) -> gcd (b, (a % b))
 
 let lcm a b = (a * b) / gcd (a, b)
+
+module BaseN = 
+    let add r a b = 
+        let a' = Array.length a
+        let b' = Array.length b
+
+        let c = 
+            if a' > b' 
+            then Array.append (Array.create (a' - b') 0uy) b |> Array.map2 (+) a
+            else Array.append (Array.create (b' - a') 0uy) a |> Array.map2 (+) b
+
+        Array.mapFoldBack (fun v s -> ((v + s) % r), ((v + s) / r)) c 0uy |> fst
+

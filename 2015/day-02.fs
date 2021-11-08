@@ -23,6 +23,7 @@ let calc values =
         | [ l; w; h ] ->
             [ l * w; w * h; h * l ]
             |> fun l -> (List.sum l) * 2 + (List.min l)
+        | _ -> failwith "Huh?"
 
 let ribbon m =
     let a =

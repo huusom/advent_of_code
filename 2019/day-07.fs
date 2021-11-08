@@ -3,6 +3,7 @@ module AdventOfCode.``2019``.``07``
 open FsUnit.Xunit
 open Xunit
 open AdventOfCode.IntCode
+open AdventOfCode.Lib
 
 #if INTERACTIVE
 #load @"..\Lib\references.fsx"
@@ -33,7 +34,7 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
                  65210)>]
     let testFirst (source, phases, expected) =
         phases
-        |> AdventOfCode.Lib.Strings.split ','
+        |> split ','
         |> Seq.map (int)
         |> simple_loop (Program.load source)
         |> should equal expected
@@ -48,7 +49,7 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
                  18216)>]
     let testSecond (source, phases, expected) =
         phases
-        |> AdventOfCode.Lib.Strings.split ','
+        |> split ','
         |> Seq.map (int)
         |> feedback_loop (Program.load source)
         |> should equal expected
@@ -64,7 +65,7 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
         let prg = AdventOfCode.Lib.File.text 7 |> Program.load
 
         [ 0; 1; 2; 3; 4 ]
-        |> AdventOfCode.Lib.Sets.perms
+        |> AdventOfCode.Lib.Math.perms
         |> Seq.map (simple_loop prg)
         |> Seq.max
         |> should equal 844468
