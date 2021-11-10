@@ -23,6 +23,8 @@ let tokenize (rx: Regex) line =
         |> Seq.toArray
         |> Some
 
+let trim (a: string) = a.Trim()
+
 let (|Rx|_|) pattern input =
     let m = Regex(pattern).Match(input)
 
