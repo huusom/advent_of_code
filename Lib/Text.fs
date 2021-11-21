@@ -1,5 +1,4 @@
-﻿
-[<AutoOpen>]
+﻿[<AutoOpen>]
 module AdventOfCode.Lib.Text
 
 open System.Text.RegularExpressions
@@ -25,6 +24,10 @@ let tokenize (rx: Regex) line =
 
 let trim (a: string) = a.Trim()
 
+let strRev (a: string) =
+    a |> Seq.rev |> Seq.toArray |> System.String
+
+
 let (|Rx|_|) pattern input =
     let m = Regex(pattern).Match(input)
 
@@ -39,8 +42,12 @@ let (/.) s i = substrings i s
 let (=~) i p = Regex.IsMatch(i, p)
 
 
-module Ascii = 
-    let add (c:char) (b:byte) = b + (byte c)
-    let sub (c:char) (b:byte) = b - (byte c)
-    let byteify (text : string) = System.Text.Encoding.ASCII.GetBytes text
-    let stringify (bytes : byte []) = System.Text.Encoding.ASCII.GetString (bytes)
+module Ascii =
+    let add (c: char) (b: byte) = b + (byte c)
+    let sub (c: char) (b: byte) = b - (byte c)
+
+    let byteify (text: string) =
+        System.Text.Encoding.ASCII.GetBytes text
+
+    let stringify (bytes: byte []) =
+        System.Text.Encoding.ASCII.GetString(bytes)
