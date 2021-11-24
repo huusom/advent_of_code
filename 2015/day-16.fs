@@ -39,7 +39,8 @@ perfumes: 1"
     |> split '\n'
     |> Seq.map
         (function
-        | Rx "(\w+): (\d+)" [ n; d ] -> n, (int d))
+        | Rx "(\w+): (\d+)" [ n; d ] -> n, (int d)
+        | ln -> failwithf "Huh: '%s'?" ln)
     |> Set.ofSeq
 
 let find filter =
