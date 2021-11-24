@@ -26,6 +26,14 @@ let lcm a b = (a * b) / gcd (a, b)
 
 let div a b = (a / b), (a % b)
 
+let combinations lst =
+    let rec comb accLst =
+        function
+        | h::t ->
+            let next = [h]::List.map (fun el -> h::el) accLst @ accLst
+            comb next t
+        | _ -> accLst
+    comb [] lst
 
 module BaseN =
     let add r a b =
