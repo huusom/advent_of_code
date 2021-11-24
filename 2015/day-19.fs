@@ -102,7 +102,7 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
         |> Seq.length
         |> should equal 509
 
-    [<Fact(Skip = "Not Yet!")>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () =
         source
         |> init
