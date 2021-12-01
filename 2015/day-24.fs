@@ -9,15 +9,32 @@ open FsUnit.Xunit
 open Xunit
 open AdventOfCode.Lib
 
-let source = File.load 24
+let source = File.loadWith int64 24 |> Seq.toList
+
+let entanglement groups inputs =
+    let weight = (Seq.sum inputs) / (int64 groups)
+    let max = (Seq.length inputs) / groups - 1
+
+    seq { 2 .. max }
+    |> Seq.map (fun n -> Math.combinationOfMax n inputs)
+    |> Seq.concat
+    |> Seq.filter (List.sum >> (=) weight) //(fun l -> weight = (List.sum l))
+    |> Seq.groupBy (List.length)
+    |> Seq.minBy fst
+    |> snd
+    |> Seq.map (Seq.reduce (*))
+    |> Seq.min
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Fact(Skip = "Not Yet!")>]
+    [<Fact>]
     let ``have source file`` () = source |> should not' (be None)
 
-    [<Fact(Skip = "Not Yet!")>]
-    let ``puzzle 1 is correct`` () = ()
+    [<Fact>]
+    let ``puzzle 1 is correct`` () =
+        source
+        |> entanglement 3
+        |> should equal 10723906903L
 
-    [<Fact(Skip = "Not Yet!")>]
-    let ``puzzle 2 is correct`` () = ()
-
+    [<Fact>]
+    let ``puzzle 2 is correct`` () =
+        source |> entanglement 4 |> should equal 74850409L

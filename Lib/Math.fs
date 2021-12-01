@@ -29,11 +29,23 @@ let div a b = (a / b), (a % b)
 let combinations lst =
     let rec comb accLst =
         function
-        | h::t ->
-            let next = [h]::List.map (fun el -> h::el) accLst @ accLst
+        | h :: t ->
+            let next =
+                [ h ] :: List.map (fun el -> h :: el) accLst
+                @ accLst
+
             comb next t
         | _ -> accLst
+
     comb [] lst
+
+let rec combinationOfMax n l =
+    match n, l with
+    | 0, _ -> [ [] ]
+    | _, [] -> []
+    | k, (x :: xs) ->
+        List.map ((@) [ x ]) (combinationOfMax (k - 1) xs)
+        @ combinationOfMax k xs
 
 
 module BaseN =
@@ -56,7 +68,7 @@ module Conway2D =
     type Board =
         { Adjencencies: (int * int) list [,]
           Step: int
-          Width : int
+          Width: int
           Height: int
           State: char [,] }
 
@@ -102,9 +114,7 @@ module Conway2D =
             let c = count x y '#'
             rule (Array2D.get game.State x y) c
 
-        { game with
-              Step = game.Step + 1
-              State = Array2D.mapi mapping game.State }
+        { game with Step = game.Step + 1; State = Array2D.mapi mapping game.State }
 
     let rec iter count cont game =
         if game.Step < count then
@@ -121,7 +131,7 @@ module Conway2D =
         }
         |> Seq.countBy id
 
-    let print game = 
+    let print game =
         printfn "%A" game.State
         printfn ""
         game
