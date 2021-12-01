@@ -13,6 +13,8 @@ let load (day: int) =
     else    
         Seq.empty
 
+let loadWith parser day = load day |> Seq.map parser
+
 let text (day: int) = 
     let path = String.Format(@"inputs\{0:00}.txt", day)
     if File.Exists path 

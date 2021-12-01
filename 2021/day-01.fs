@@ -9,15 +9,26 @@ open FsUnit.Xunit
 open Xunit
 open AdventOfCode.Lib
 
-let source = File.load 01
+let source = File.loadWith (int) 1 
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Fact(Skip = "Not Yet!")>]
+    [<Fact>]
     let ``have source file`` () = source |> should not' (be None)
 
-    [<Fact(Skip = "Not Yet!")>]
-    let ``puzzle 1 is correct`` () = ()
+    [<Fact>]
+    let ``puzzle 1 is correct`` () =
+        source
+        |> Seq.pairwise
+        |> Seq.filter (fun (a, b) -> b > a)
+        |> Seq.length
+        |> should equal 1711
 
-    [<Fact(Skip = "Not Yet!")>]
-    let ``puzzle 2 is correct`` () = ()
-
+    [<Fact>]
+    let ``puzzle 2 is correct`` () = 
+        source
+        |> Seq.windowed 3
+        |> Seq.map (Seq.sum)
+        |> Seq.pairwise 
+        |> Seq.filter (fun (a, b) -> b > a)
+        |> Seq.length
+        |> should equal 1743
