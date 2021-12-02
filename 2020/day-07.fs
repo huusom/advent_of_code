@@ -4,14 +4,14 @@ open FsUnit.Xunit
 open Xunit
 
 open System.Text.RegularExpressions
-open AdventOfCode.Lib
+open AdventOfCode.Tools
 
 #if INTERACTIVE
-#load @"..\Lib\references.fsx"
+#load @"..\Tools\references.fsx"
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 #endif
 
-let source = AdventOfCode.Lib.File.load 07
+let source = AdventOfCode.Tools.File.load 07
 
 let rx = Regex @"(\d+) (\w+ \w+) bags?"
 

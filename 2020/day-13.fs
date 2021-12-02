@@ -1,7 +1,7 @@
 module AdventOfCode.``2020``.``13``
 
 #if INTERACTIVE
-#load @"..\Lib\references.fsx"
+#load @"..\Tools\references.fsx"
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 #endif
 
@@ -9,7 +9,7 @@ open FsUnit.Xunit
 open Xunit
 
 
-let source = AdventOfCode.Lib.File.load 13
+let source = AdventOfCode.Tools.File.load 13
 
 let puzzle_1 () = 0
 

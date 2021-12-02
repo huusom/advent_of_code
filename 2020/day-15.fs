@@ -1,13 +1,13 @@
 module AdventOfCode.``2020``.``15``
 
 #if INTERACTIVE
-#load @"..\Lib\references.fsx"
+#load @"..\Tools\references.fsx"
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 #endif
 
 open FsUnit.Xunit
 open Xunit
-open AdventOfCode.Lib
+open AdventOfCode.Tools
 
 let source = "12,20,0,6,1,17,7"
 

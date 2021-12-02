@@ -3,13 +3,13 @@ module AdventOfCode.``2015``.``15``
 
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 
-#load @"..\Lib\references.fsx"
+#load @"..\Tools\references.fsx"
 #endif
 
 
 open FsUnit.Xunit
 open Xunit
-open AdventOfCode.Lib
+open AdventOfCode.Tools
 open FSharp.Collections.ParallelSeq
 
 let source = File.load 15

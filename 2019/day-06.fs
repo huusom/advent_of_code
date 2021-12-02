@@ -5,11 +5,11 @@ open Xunit
 
 
 #if INTERACTIVE
-#load @"..\Lib\references.fsx"
+#load @"..\Tools\references.fsx"
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 #endif
 
-let source = AdventOfCode.Lib.File.load 06 
+let source = AdventOfCode.Tools.File.load 06 
 
 let toOrbit (s: string) =
     match s.IndexOf(')') with

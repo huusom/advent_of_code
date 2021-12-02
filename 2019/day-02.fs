@@ -6,11 +6,11 @@ open Xunit
 open AdventOfCode.IntCode
 
 #if INTERACTIVE
-#load @"..\Lib\references.fsx"
+#load @"..\Tools\references.fsx"
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 #endif
 
-let source = AdventOfCode.Lib.File.text 2 
+let source = AdventOfCode.Tools.File.text 2 
 
 let program a b =
     let p = Program.load source

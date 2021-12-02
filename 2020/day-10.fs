@@ -1,7 +1,7 @@
 module AdventOfCode.``2020``.``10``
 
 #if INTERACTIVE
-#load @"..\Lib\references.fsx"
+#load @"..\Tools\references.fsx"
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 #endif
 
@@ -9,7 +9,7 @@ open FsUnit.Xunit
 open Xunit
 
 let source =
-    AdventOfCode.Lib.File.load 10 |> Seq.map (int) |> Set.ofSeq
+    AdventOfCode.Tools.File.load 10 |> Seq.map (int) |> Set.ofSeq
 
 let prep input =
     let m = Seq.max input

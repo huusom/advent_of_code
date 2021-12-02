@@ -2,11 +2,11 @@ module AdventOfCode.``2020``.``02``
 
 open FsUnit.Xunit
 open Xunit
-open AdventOfCode.Lib
+open AdventOfCode.Tools
 open System.Text.RegularExpressions
 
 #if INTERACTIVE
-#load @"..\Lib\references.fsx"
+#load @"..\Tools\references.fsx"
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 #endif
 

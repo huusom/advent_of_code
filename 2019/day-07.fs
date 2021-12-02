@@ -3,15 +3,15 @@ module AdventOfCode.``2019``.``07``
 open FsUnit.Xunit
 open Xunit
 open AdventOfCode.IntCode
-open AdventOfCode.Lib
+open AdventOfCode.Tools
 
 #if INTERACTIVE
-#load @"..\Lib\references.fsx"
+#load @"..\Tools\references.fsx"
 #load "IntCode.fs"
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 #endif
 
-let source = AdventOfCode.Lib.File.text 07
+let source = AdventOfCode.Tools.File.text 07
 
 let run_to_end prg i1 i0 =
     prg
@@ -62,10 +62,10 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
 
     [<Fact>]
     let puzzle_1_is_still_valid () =
-        let prg = AdventOfCode.Lib.File.text 7 |> Program.load
+        let prg = AdventOfCode.Tools.File.text 7 |> Program.load
 
         [ 0; 1; 2; 3; 4 ]
-        |> AdventOfCode.Lib.Math.perms
+        |> AdventOfCode.Tools.Math.perms
         |> Seq.map (simple_loop prg)
         |> Seq.max
         |> should equal 844468

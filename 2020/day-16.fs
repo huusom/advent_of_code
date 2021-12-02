@@ -2,10 +2,10 @@ module AdventOfCode.``16``
 
 open FsUnit.Xunit
 open Xunit
-open AdventOfCode.Lib
+open AdventOfCode.Tools
 
 #if INTERACTIVE
-#load @"..\Lib\references.fsx"
+#load @"..\Tools\references.fsx"
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 #endif
 

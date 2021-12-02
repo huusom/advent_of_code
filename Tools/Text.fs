@@ -1,5 +1,5 @@
 ﻿[<AutoOpen>]
-module AdventOfCode.Lib.Text
+module AdventOfCode.Tools.Text
 
 open System.Text.RegularExpressions
 

@@ -2,13 +2,13 @@ module AdventOfCode.``2015``.``09``
 
 #if INTERACTIVE
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
-#load @"..\Lib\references.fsx"
+#load @"..\Tools\references.fsx"
 #endif
 
 open FsUnit.Xunit
 open Xunit
 open Xunit.Abstractions
-open AdventOfCode.Lib
+open AdventOfCode.Tools
 
 let source = File.load 9
 

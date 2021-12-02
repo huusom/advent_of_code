@@ -4,9 +4,7 @@
     <TargetFramework>net5.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Lib\Lib.fsproj">
-      <Name>Lib.fsproj</Name>
-    </ProjectReference>
+    <ProjectReference Include="..\Tools\Tools.fsproj" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="inputs\*.txt">

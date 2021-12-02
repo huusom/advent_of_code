@@ -1,7 +1,7 @@
 module AdventOfCode.``2019``.``05``
 
 #if INTERACTIVE
-#load @"..\Lib\references.fsx"
+#load @"..\Tools\references.fsx"
 #load "IntCode.fs"
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 #endif
@@ -10,7 +10,7 @@ open FsUnit.Xunit
 open Xunit
 open AdventOfCode.IntCode
 
-let source = AdventOfCode.Lib.File.text 05
+let source = AdventOfCode.Tools.File.text 05
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
     [<Fact>]

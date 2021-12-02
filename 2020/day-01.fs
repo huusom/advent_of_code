@@ -9,7 +9,7 @@ open FsUnit.Xunit
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 #endif
 
-let source = AdventOfCode.Lib.File.load 1  |> Seq.filter (System.String.IsNullOrEmpty >> not) |> Seq.map (int)
+let source = AdventOfCode.Tools.File.load 1  |> Seq.filter (System.String.IsNullOrEmpty >> not) |> Seq.map (int)
 
 let puzzle_1 = 
     let s1 = source |> Set.ofSeq

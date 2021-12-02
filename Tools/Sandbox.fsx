@@ -1,7 +1,7 @@
 ﻿#load "references.fsx"
 
-open AdventOfCode.Lib
-open AdventOfCode.Lib.Math
+open AdventOfCode.Tools
+open AdventOfCode.Tools.Math
 
 let game =
     @".#.#.#

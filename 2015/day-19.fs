@@ -2,12 +2,12 @@ module AdventOfCode.``2015``.``19``
 
 #if INTERACTIVE
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
-#load @"..\Lib\references.fsx"
+#load @"..\Tools\references.fsx"
 #endif
 
 open FsUnit.Xunit
 open Xunit
-open AdventOfCode.Lib
+open AdventOfCode.Tools
 
 type Calibration =
     { Replacements: (string * string) list

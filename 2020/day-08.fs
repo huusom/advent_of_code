@@ -4,14 +4,14 @@ open FsUnit.Xunit
 open Xunit
 
 open System
-open AdventOfCode.Lib
+open AdventOfCode.Tools
 
 #if INTERACTIVE
-#load @"..\Lib\references.fsx"
+#load @"..\Tools\references.fsx"
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 #endif
 
-let source = AdventOfCode.Lib.File.load 08
+let source = AdventOfCode.Tools.File.load 08
 
 let test =
     [ "nop +0"
