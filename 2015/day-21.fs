@@ -25,6 +25,7 @@ let combine g1 g2 =
 let parse =
     function
     | Rx "(\w+[^:] ?\+?\d?)\s+(\d+)\s+(\d+)\s+(\d+)" [ n; c; d; a ] -> gear (trim n) (int c) (int d) (int a)
+    | s -> failwithf "Huh: '%s'" s
 
 let weapons =
     @"Dagger        8     4       0
