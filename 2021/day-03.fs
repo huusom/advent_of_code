@@ -21,41 +21,45 @@ let bits source =
     |> Array.map (fun v -> if v >= len then 1 else 0)
 
 let to_int bits =
-    bits
-    |> Array.map ((+) 48 >> (char))
-    |> System.String
-    |> fun s -> System.Convert.ToInt32(s, 2)
+    let l = Array.length bits - 1
 
-let flip bits =
     bits
-    |> Array.map
-        (function
-        | 1 -> 0
-        | _ -> 1)
+    |> Array.mapi (fun i f -> f * (pown 2 (l - i)))
+    |> Seq.sum
+
+let flip = Array.map ((^^^) 1)
 
 let filter m (arr: int array seq) i =
-    let l = Seq.length arr
-    if l = 1 
-    then 
-        arr 
-    else 
+    match Seq.length arr with
+    | 1 -> arr
+    | l ->
         let s = arr |> Seq.sumBy (fun a -> a.[i])
         let f = if (l - s) > s then 0 else 1
         arr |> Seq.filter (fun a -> m a.[i] f)
+
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
     [<Fact>]
     let ``have source file`` () = source |> should not' (be None)
 
     [<Fact>]
-    let ``puzzle 1 is correct`` () = 
+    let ``puzzle 1 is correct`` () =
         let g = source |> bits |> to_int
         let e = source |> bits |> flip |> to_int
         g * e |> should equal 2261546
 
     [<Fact>]
-    let ``puzzle 2 is correct`` () = 
-        let o = [0..11] |> Seq.fold (filter (=)) source |> Seq.head |> to_int
-        let c = [0..11] |> Seq.fold (filter (<>)) source |> Seq.head |> to_int
+    let ``puzzle 2 is correct`` () =
+        let o =
+            [ 0 .. 11 ]
+            |> Seq.fold (filter (=)) source
+            |> Seq.head
+            |> to_int
+
+        let c =
+            [ 0 .. 11 ]
+            |> Seq.fold (filter (<>)) source
+            |> Seq.head
+            |> to_int
+
         o * c |> should equal 6775520
-        
