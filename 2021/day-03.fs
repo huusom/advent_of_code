@@ -12,6 +12,7 @@ open AdventOfCode.Tools
 let source =
     File.load 3
     |> Seq.map (Seq.map (int >> (+) -48) >> Seq.toArray)
+    |> Seq.cache
 
 let bits source =
     let len = Seq.length source / 2
