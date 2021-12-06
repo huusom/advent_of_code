@@ -4,6 +4,7 @@
   </PropertyGroup>
   <ItemGroup>
     <None Include="Sandbox.fsx" />
+    <Compile Include="Utils.fs" />
     <Compile Include="File.fs" />
     <Compile Include="Text.fs" />
     <Compile Include="Math.fs" />
