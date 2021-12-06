@@ -2,27 +2,47 @@ module AdventOfCode.``2019``.``07``
 
 open FsUnit.Xunit
 open Xunit
-open AdventOfCode.IntCode
+open AdventOfCode.``2019``.IntCode
 open AdventOfCode.Tools
 
 #if INTERACTIVE
 #load @"..\Tools\references.fsx"
 #load "IntCode.fs"
+
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 #endif
 
-let source = AdventOfCode.Tools.File.text 07
+let source = AdventOfCode.Tools.File.text 7
 
-let run_to_end prg i1 i0 =
+let run_amplifier prg i1 i0 =
     prg
-    |> Program.attach (Term.single [ i0; i1 ])
-    |> Program.run
-    |> Term.output
+    |> set_input [ i0; i1 ]
+    |> run
+    |> get_output
     |> List.head
 
-let simple_loop prg phases = Seq.fold (run_to_end prg) 0 phases
+let loop prg phases = Seq.fold (run_amplifier prg) 0 phases
 
-let feedback_loop prg phases = 0
+let gen source phase =
+    source
+    |> parse
+    |> set_input [ phase ]
+    |> set_options { ProgramOptions.Default with HaltOnWrite = true }
+
+let mapping phase amp =
+    let n =
+        { amp with input = amp.input @ [ phase ] } |> run
+
+    if n.Halt then
+        n, phase
+    else
+        let v = n.output |> List.head
+        { n with output = [] }, v
+
+let rec eval phase amplifiers =
+    let a', p' = List.mapFold mapping phase amplifiers
+    let e = List.last a'
+    if e.Halt then p' else eval p' a'
 
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
@@ -32,11 +52,11 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
     [<InlineData("3,31,3,32,1002,32,10,32,1001,31,-2,31,1007,31,0,33,1002,33,7,33,1,33,31,31,1,32,31,31,4,31,99,0,0,0",
                  "1,0,4,3,2",
                  65210)>]
-    let testFirst (source, phases, expected) =
+    let ``puzzle 1 tests`` (source, phases, expected) =
         phases
         |> split ','
         |> Seq.map (int)
-        |> simple_loop (Program.load source)
+        |> loop (parse source)
         |> should equal expected
 
 
@@ -45,27 +65,37 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
                  "9,8,7,6,5",
                  139629729)>]
     [<InlineData("3,52,1001,52,-5,52,3,53,1,52,56,54,1007,54,5,55,1005,55,26,1001,54,-5,54,1105,1,12,1,53,54,53,1008,54,0,55,1001,55,1,55,2,53,55,53,4,53,1001,56,-1,56,1005,56,6,99,0,0,0,0,10",
-                 "9,8,7,6,5",
+                 "9,7,8,5,6",
                  18216)>]
-    let testSecond (source, phases, expected) =
+    let ``puzzle 2 tests`` (source, phases, expected) =
         phases
         |> split ','
-        |> Seq.map (int)
-        |> feedback_loop (Program.load source)
+        |> Seq.toList
+        |> List.map (int >> gen source)
+        |> eval 0
         |> should equal expected
 
-    [<Fact>]
-    let have_valid_source_file () =
-        source
-        |> System.String.IsNullOrWhiteSpace
-        |> should equal false
 
     [<Fact>]
-    let puzzle_1_is_still_valid () =
-        let prg = AdventOfCode.Tools.File.text 7 |> Program.load
+    let ``have source file`` () = source |> should not' (equal Seq.empty)
+
+    [<Fact>]
+    let ``puzzle 1`` () =
+        let prg = AdventOfCode.Tools.File.text 7 |> parse
 
         [ 0; 1; 2; 3; 4 ]
         |> AdventOfCode.Tools.Math.perms
-        |> Seq.map (simple_loop prg)
+        |> Seq.map (loop prg)
         |> Seq.max
         |> should equal 844468
+
+    [<Fact>]
+    let ``puzzle 2`` () =
+        let source = AdventOfCode.Tools.File.text 7  
+
+        [ 5; 6; 7; 8; 9 ]
+        |> AdventOfCode.Tools.Math.perms
+        |> Seq.map (fun lst -> List.map (gen source) lst |> eval 0)
+        |> Seq.max
+        |> should equal 4215746
+
