@@ -12,11 +12,9 @@ open AdventOfCode.Tools
 
 let source = File.load 18
 
-
 let rx = Regex @"\d+|[+*()]"
 
-let tokenize input =
-    [ for m in rx.Matches input -> m.Value ]
+let tokenize input = [ for m in rx.Matches input -> m.Value ]
 
 let prec =
     function
@@ -82,83 +80,39 @@ let eval s =
     | "*" -> reduce (*) s
     | t -> (int64 t) :: s
 
-let calc shunt =
-    tokenize
-    >> parse shunt
-    >> List.fold eval []
-    >> List.head
+let calc shunt = tokenize >> parse shunt >> List.fold eval [] >> List.head
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Fact>]
-    let ``have source file`` () =
-        source |> Seq.isEmpty |> should equal false
+    [<Literal>]
+    let skip = ""
+
+    [<Fact(Skip = skip)>]
+    let ``have source file`` () = source |> Seq.isEmpty |> should equal false
 
     [<Fact>]
     let ``puzzle 1 is correct`` () =
-        source
-        |> Seq.sumBy (calc shunt_yard_1)
-        |> should equal 14006719520523L
+        source |> Seq.sumBy (calc shunt_yard_1) |> should equal 14006719520523L
 
     [<Fact>]
     let ``puzzle 2 is correct`` () =
-        source
-        |> Seq.sumBy (calc shunt_yard_2)
-        |> should equal 545115449981968L
+        source |> Seq.sumBy (calc shunt_yard_2) |> should equal 545115449981968L
 
 
-    [<Fact>]
-    let ``basic tests 2`` () =
-        let calc_under_test = calc shunt_yard_2
-
-        "1 + 2 * 3 + 4 * 5 + 6"
-        |> calc_under_test
-        |> should equal 231L
-
-        "1 + (2 * 3) + (4 * (5 + 6))"
-        |> calc_under_test
-        |> should equal 51L
-
-        "2 * 3 + (4 * 5)"
-        |> calc_under_test
-        |> should equal 46L
-
-        "5 + (8 * 3 + 9 + 3 * 4 * 3)"
-        |> calc_under_test
-        |> should equal 1445L
-
-        "5 * 9 * (7 * 3 * 3 + 9 * 3 + (8 + 6 * 4))"
-        |> calc_under_test
-        |> should equal 669060L
-
-        "((2 + 4 * 9) * (6 + 9 * 8 + 6) + 6) + 2 + 4 * 2"
-        |> calc_under_test
-        |> should equal 23340L
+    [<Theory>]
+    [<InlineData("1 + 2 * 3 + 4 * 5 + 6", 231L)>]
+    [<InlineData("1 + (2 * 3) + (4 * (5 + 6))", 51L)>]
+    [<InlineData("2 * 3 + (4 * 5)", 46L)>]
+    [<InlineData("5 + (8 * 3 + 9 + 3 * 4 * 3)", 1445L)>]
+    [<InlineData("5 * 9 * (7 * 3 * 3 + 9 * 3 + (8 + 6 * 4))", 669060L)>]
+    [<InlineData("((2 + 4 * 9) * (6 + 9 * 8 + 6) + 6) + 2 + 4 * 2", 23340L)>]
+    let ``puzzle 2 tests`` (expression, expected) = expression |> calc shunt_yard_2 |> should equal expected
 
 
-    [<Fact>]
-    let ``basic tests 1`` () =
-        let calc_under_test = calc shunt_yard_1
-
-        "1 + 2 * 3 + 4 * 5 + 6"
-        |> calc_under_test
-        |> should equal 71L
-
-        "1 + (2 * 3) + (4 * (5 + 6))"
-        |> calc_under_test
-        |> should equal 51L
-
-        "2 * 3 + (4 * 5)"
-        |> calc_under_test
-        |> should equal 26L
-
-        "5 + (8 * 3 + 9 + 3 * 4 * 3)"
-        |> calc_under_test
-        |> should equal 437L
-
-        "5 * 9 * (7 * 3 * 3 + 9 * 3 + (8 + 6 * 4))"
-        |> calc_under_test
-        |> should equal 12240L
-
-        "((2 + 4 * 9) * (6 + 9 * 8 + 6) + 6) + 2 + 4 * 2"
-        |> calc_under_test
-        |> should equal 13632L
+    [<Theory>]
+    [<InlineData("1 + 2 * 3 + 4 * 5 + 6", 71L)>]
+    [<InlineData("1 + (2 * 3) + (4 * (5 + 6))", 51L)>]
+    [<InlineData("2 * 3 + (4 * 5)", 26L)>]
+    [<InlineData("5 + (8 * 3 + 9 + 3 * 4 * 3)", 437L)>]
+    [<InlineData("5 * 9 * (7 * 3 * 3 + 9 * 3 + (8 + 6 * 4))", 12240L)>]
+    [<InlineData("((2 + 4 * 9) * (6 + 9 * 8 + 6) + 6) + 2 + 4 * 2", 13632L)>]
+    let ``puzzle 1 tests`` (expression, expected) = expression |> calc shunt_yard_1 |> should equal expected
