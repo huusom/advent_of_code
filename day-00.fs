@@ -12,11 +12,14 @@ open AdventOfCode.Tools
 let source = File.load {day}
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Fact(Skip = "Not Yet!")>]
+    [<Literal>]
+    let skip = "Not Yet!"
+
+    [<Fact(Skip = skip)>]
     let ``have source file`` () = source |> should not' (be None)
 
-    [<Fact(Skip = "Not Yet!")>]
+    [<Fact(Skip = skip)>]
     let ``puzzle 1 is correct`` () = ()
 
-    [<Fact(Skip = "Not Yet!")>]
+    [<Fact(Skip = skip)>]
     let ``puzzle 2 is correct`` () = ()

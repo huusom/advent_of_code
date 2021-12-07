@@ -1,8 +1,8 @@
 module AdventOfCode.``2020``.``23``
 
 #if INTERACTIVE
-#load @"..\Tools\references.fsx"
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
+#load @"..\Tools\references.fsx"
 #endif
 
 open FsUnit.Xunit
@@ -11,17 +11,16 @@ open AdventOfCode.Tools
 
 let source = File.load 23
 
-let puzzle_1 () = 0
-
-let puzzle_2 () = 0
-
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Fact(Skip = "Not Yet!")>]
+    [<Literal>]
+    let skip = "Not Yet!"
+
+    [<Fact(Skip = skip)>]
     let ``have source file`` () = source |> should not' (be None)
 
-    [<Fact(Skip = "Not Yet!")>]
-    let ``puzzle 1 is correct`` () = puzzle_1 () |> should not' (equal 0)
+    [<Fact(Skip = skip)>]
+    let ``puzzle 1 is correct`` () = ()
 
-    [<Fact(Skip = "Not Yet!")>]
-    let ``puzzle 2 is correct`` () = puzzle_2 () |> should not' (equal 0)
+    [<Fact(Skip = skip)>]
+    let ``puzzle 2 is correct`` () = ()
 
