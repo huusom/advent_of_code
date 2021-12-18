@@ -47,7 +47,6 @@ let rec combinationOfMax n l =
         List.map ((@) [ x ]) (combinationOfMax (k - 1) xs)
         @ combinationOfMax k xs
 
-
 module BaseN =
     let add r a b =
         let a' = Array.length a
