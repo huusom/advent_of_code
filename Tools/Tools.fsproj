@@ -8,6 +8,7 @@
     <Compile Include="File.fs" />
     <Compile Include="Text.fs" />
     <Compile Include="Math.fs" />
+    <Compile Include="Collections.fs" />
     <None Include="references.fsx" />
   </ItemGroup>
   <ItemGroup>

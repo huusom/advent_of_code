@@ -6,4 +6,4 @@
 #load "File.fs"
 #load "Text.fs"
 #load "Math.fs"
-
+#load "Collections.fs"
