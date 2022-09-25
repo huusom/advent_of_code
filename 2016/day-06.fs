@@ -9,18 +9,23 @@ open FsUnit.Xunit
 open Xunit
 open AdventOfCode.Lib
 
-let source = File.load 06
+let source = File.load 6
+
+let correct f input =
+    input 
+    |> Seq.transpose
+    |> Seq.map (Seq.countBy id >> f snd >> fst)
+    |> stringify
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
     [<Literal>]
-    let skip = "Not Yet!"
+    let skip = ""
 
     [<Fact(Skip = skip)>]
     let ``have source file`` () = source |> should not' (be None)
 
     [<Fact(Skip = skip)>]
-    let ``puzzle 1 is correct`` () = ()
+    let ``puzzle 1 is correct`` () = source |> correct (Seq.maxBy) |> should equal "xhnqpqql"
 
     [<Fact(Skip = skip)>]
-    let ``puzzle 2 is correct`` () = ()
-
+    let ``puzzle 2 is correct`` () =  source |> correct (Seq.minBy) |> should equal "brhailro"

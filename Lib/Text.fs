@@ -6,6 +6,7 @@ open System.Text.RegularExpressions
 let split (c: char) (s: string) = s.Split([| c |])
 let splitRemoveEmpty (c: char) (s: string) = s.Split([| c |], System.StringSplitOptions.RemoveEmptyEntries)
 
+let stringify: seq<char> -> System.String = Seq.toArray >> System.String
 
 let substrings i (s: string) = (s.Substring(0, i)), (s.Substring(i))
 
