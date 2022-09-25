@@ -2,12 +2,12 @@ module AdventOfCode.``2015``.``20``
 
 #if INTERACTIVE
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
-#load @"..\Tools\references.fsx"
+#load @"..\Lib\references.fsx"
 #endif
 
 open FsUnit.Xunit
 open Xunit
-open AdventOfCode.Tools
+open AdventOfCode.Lib
 open FSharp.Collections.ParallelSeq
 
 let gifts10 house =

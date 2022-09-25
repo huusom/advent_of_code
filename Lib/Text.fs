@@ -1,9 +1,11 @@
 ﻿[<AutoOpen>]
-module AdventOfCode.Tools.Text
+module AdventOfCode.Lib.Text
 
 open System.Text.RegularExpressions
 
 let split (c: char) (s: string) = s.Split([| c |])
+let splitRemoveEmpty (c: char) (s: string) = s.Split([| c |], System.StringSplitOptions.RemoveEmptyEntries)
+
 
 let substrings i (s: string) = (s.Substring(0, i)), (s.Substring(i))
 

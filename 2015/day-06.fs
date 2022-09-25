@@ -5,10 +5,10 @@ open Xunit
 
 open System.Text.RegularExpressions
 open Xunit.Abstractions
-open AdventOfCode.Tools
+open AdventOfCode.Lib
 
 #if INTERACTIVE
-#load @"..\Tools\references.fsx"
+#load @"..\Lib\references.fsx"
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 #endif
 

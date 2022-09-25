@@ -1,4 +1,4 @@
-module AdventOfCode.Tools.Math
+module AdventOfCode.Lib.Math
 
 let distrib e L =
     let rec aux pre post =

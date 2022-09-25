@@ -3,12 +3,12 @@ module AdventOfCode.``2015``.``16``
 
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 
-#load @"..\Tools\references.fsx"
+#load @"..\Lib\references.fsx"
 #endif
 
 open FsUnit.Xunit
 open Xunit
-open AdventOfCode.Tools
+open AdventOfCode.Lib
 
 let source = File.load 16
 

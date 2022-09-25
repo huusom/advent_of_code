@@ -2,13 +2,13 @@ module AdventOfCode.``2019``.``05``
 
 #if INTERACTIVE
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
-#load @"..\Tools\references.fsx"
+#load @"..\Lib\references.fsx"
 #endif
 
 open FsUnit.Xunit
 open Xunit
 open AdventOfCode.``2019``.IntCode
-open AdventOfCode.Tools
+open AdventOfCode.Lib
 
 let source = File.text 5
 

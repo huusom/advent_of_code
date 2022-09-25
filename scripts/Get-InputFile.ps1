@@ -8,7 +8,7 @@ param (
     $Day = [datetime]::Now.Day,
     [Parameter()]
     [Alias("PSPath")]
-    [ValidateNotNullOrEmpty()]
+    #[ValidateNotNullOrEmpty()]
     [string]
     $CookiePath = "cookie.txt"
 )

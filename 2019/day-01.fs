@@ -5,11 +5,11 @@ open FsUnit.Xunit
 
 
 #if INTERACTIVE
-#load @"..\Tools\references.fsx"
+#load @"..\Lib\references.fsx"
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 #endif
 
-let source = AdventOfCode.Tools.File.load 1  
+let source = AdventOfCode.Lib.File.load 1  
 
 let puzzle_1 = 0
 
@@ -40,7 +40,7 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
     [<InlineData(3311492, 4964376)>]
     let answers (e1, e2) = 
         let source = 
-            AdventOfCode.Tools.File.load 1  
+            AdventOfCode.Lib.File.load 1  
             |> Seq.map (int)
             |> Seq.cache
         Assert.Equal (e1, source |> Seq.sumBy first)

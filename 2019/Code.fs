@@ -1,11 +1,11 @@
 ﻿module AdventOfCode.``2019``.IntCode
 
 #if INTERACTIVE
-#load @"..\Tools\references.fsx"
+#load @"..\Lib\references.fsx"
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 #endif
 
-open AdventOfCode.Tools
+open AdventOfCode.Lib
 open Xunit
 open FsUnit.Xunit
 

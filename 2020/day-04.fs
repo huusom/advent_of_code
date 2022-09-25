@@ -4,14 +4,14 @@ open FsUnit.Xunit
 open Xunit
 
 open System.Text.RegularExpressions
-open AdventOfCode.Tools
+open AdventOfCode.Lib
 
 #if INTERACTIVE
-#load @"..\Tools\references.fsx"
+#load @"..\Lib\references.fsx"
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 #endif
 
-let source = AdventOfCode.Tools.File.load 4
+let source = AdventOfCode.Lib.File.load 4
 
 let add map (token:string) =
     let kv = token |> split ':'

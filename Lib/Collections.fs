@@ -1,4 +1,4 @@
-﻿module AdventOfCode.Tools.Collections
+﻿module AdventOfCode.Lib.Collections
 
 module Tree =
 
@@ -79,4 +79,13 @@ module Tree =
             | Some v -> Some v
             | None -> tryFind pred (right z)
 
+module Grid = 
+    let get data (x,y) = Array2D.get data x y
+    let set data (x,y) v = 
+        Array2D.set data x y v 
+        data 
 
+    let clamp data (x,y) = 
+        let x' = x |> max 0 |> min (Array2D.base1 data)
+        let y' = x |> max 0 |> min (Array2D.base2 data)
+        x', y'

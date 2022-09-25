@@ -7,7 +7,7 @@ open Xunit.Abstractions
 open AdventOfCode.IntCode64
 
 #if INTERACTIVE
-#load @"..\Tools\references.fsx"
+#load @"..\Lib\references.fsx"
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 #endif
 
@@ -39,7 +39,7 @@ type Tests(helper: ITestOutputHelper) =
         let prg = 
             Program.run
                 { Program.Empty with
-                    Memory = AdventOfCode.Tools.File.text 9 |> Program.load
+                    Memory = AdventOfCode.Lib.File.text 9 |> Program.load
                     Term = Term.createBufferTerm (Seq.singleton 1L) }
 
         for x in prg.Term.Output do
@@ -52,7 +52,7 @@ type Tests(helper: ITestOutputHelper) =
         let prg = 
             Program.run
                 { Program.Empty with
-                    Memory = AdventOfCode.Tools.File.text 9 |> Program.load
+                    Memory = AdventOfCode.Lib.File.text 9 |> Program.load
                     Term = Term.createBufferTerm (Seq.singleton 2L) }
 
         for x in prg.Term.Output do

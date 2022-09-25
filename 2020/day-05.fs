@@ -5,11 +5,11 @@ open Xunit
 
 
 #if INTERACTIVE
-#load @"..\Tools\references.fsx"
+#load @"..\Lib\references.fsx"
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 #endif
 
-let source = AdventOfCode.Tools.File.load 05
+let source = AdventOfCode.Lib.File.load 05
 
 
 let upper (x, y) =

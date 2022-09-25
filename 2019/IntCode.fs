@@ -56,7 +56,7 @@ module Term =
         |> Queue
 
 module Op =
-    open AdventOfCode.Tools
+    open AdventOfCode.Lib
 
     let map str = str |> Seq.rev |> Seq.toList
 

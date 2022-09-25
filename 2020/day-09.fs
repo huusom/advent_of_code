@@ -4,11 +4,11 @@ open FsUnit.Xunit
 open Xunit
 
 #if INTERACTIVE
-#load @"..\Tools\references.fsx"
+#load @"..\Lib\references.fsx"
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 #endif
 
-let source = AdventOfCode.Tools.File.load 09
+let source = AdventOfCode.Lib.File.load 09
 
 let pairs line =
     let l = Array.length line - 1

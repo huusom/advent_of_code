@@ -3,16 +3,16 @@ module AdventOfCode.``2019``.``07``
 open FsUnit.Xunit
 open Xunit
 open AdventOfCode.``2019``.IntCode
-open AdventOfCode.Tools
+open AdventOfCode.Lib
 
 #if INTERACTIVE
-#load @"..\Tools\references.fsx"
+#load @"..\Lib\references.fsx"
 #load "IntCode.fs"
 
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 #endif
 
-let source = AdventOfCode.Tools.File.text 7
+let source = AdventOfCode.Lib.File.text 7
 
 let run_amplifier prg i1 i0 =
     prg
@@ -81,20 +81,20 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
 
     [<Fact>]
     let ``puzzle 1`` () =
-        let prg = AdventOfCode.Tools.File.text 7 |> parse
+        let prg = AdventOfCode.Lib.File.text 7 |> parse
 
         [ 0; 1; 2; 3; 4 ]
-        |> AdventOfCode.Tools.Math.perms
+        |> AdventOfCode.Lib.Math.perms
         |> Seq.map (loop prg)
         |> Seq.max
         |> should equal 844468
 
     [<Fact>]
     let ``puzzle 2`` () =
-        let source = AdventOfCode.Tools.File.text 7  
+        let source = AdventOfCode.Lib.File.text 7  
 
         [ 5; 6; 7; 8; 9 ]
-        |> AdventOfCode.Tools.Math.perms
+        |> AdventOfCode.Lib.Math.perms
         |> Seq.map (fun lst -> List.map (gen source) lst |> eval 0)
         |> Seq.max
         |> should equal 4215746

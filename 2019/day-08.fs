@@ -5,13 +5,13 @@ open Xunit
 
 
 #if INTERACTIVE
-#load @"..\Tools\references.fsx"
+#load @"..\Lib\references.fsx"
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 #endif
 
 let w = 25
 let h = 6
-let source = AdventOfCode.Tools.File.text 08 |> Seq.chunkBySize (w * h)
+let source = AdventOfCode.Lib.File.text 08 |> Seq.chunkBySize (w * h)
 
 let count ch = Seq.sumBy (function | x when x = ch -> 1 | _ -> 0)
 

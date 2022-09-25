@@ -1,7 +1,7 @@
 module AdventOfCode.``2015``.``07``
 #if INTERACTIVE
 
-#load @"..\Tools\references.fsx"
+#load @"..\Lib\references.fsx"
 
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 #endif
@@ -12,7 +12,7 @@ open Xunit
 open System.Text.RegularExpressions
 open System
 open Xunit.Abstractions
-open AdventOfCode.Tools
+open AdventOfCode.Lib
 
 let source = File.load 7
 let data =

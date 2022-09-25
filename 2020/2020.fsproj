@@ -1,10 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <RootNamespace>Puzzles</RootNamespace>
-    <TargetFramework>net5.0</TargetFramework>
+    <TargetFramework>net6.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Tools\Tools.fsproj" />
+    <ProjectReference Include="..\Lib\Lib.fsproj" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="inputs\*.txt">

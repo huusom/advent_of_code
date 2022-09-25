@@ -2,11 +2,11 @@ module AdventOfCode.``2019``.``03``
 
 open FsUnit.Xunit
 open Xunit
-open AdventOfCode.Tools
+open AdventOfCode.Lib
 open AdventOfCode.IntCode
 
 #if INTERACTIVE
-#load @"..\Tools\references.fsx"
+#load @"..\Lib\references.fsx"
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 #endif
 
@@ -96,7 +96,7 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
     [<Theory>]
     [<InlineData(1626, 27330)>]
     let solve (expectedFirst, expectedSecond) =
-        let lines = AdventOfCode.Tools.File.load 3 |> Seq.toArray
+        let lines = AdventOfCode.Lib.File.load 3 |> Seq.toArray
 
         let l1 =
             lines.[0]
