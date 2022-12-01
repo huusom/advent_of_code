@@ -42,7 +42,7 @@ let (|Rx|_|) pattern input =
         None
 
 let (/.) s i = substrings i s
-let (=~) i p = Regex.IsMatch(i, p)
+let (=~) (i:string) p = Regex.IsMatch(i, p)
 
 
 module Ascii =

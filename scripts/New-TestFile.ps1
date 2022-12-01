@@ -10,7 +10,7 @@ param (
 
 $dd = "{0:00}" -f $Day
 
-$temp = Get-Content .\day-00.fs -Raw
+$temp = Get-Content .\scripts\day-00.fs -Raw
 $temp = $temp -replace "{year}", $Year
 $temp = $temp -replace "{day}", $dd
 

@@ -30,6 +30,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".scripts", ".scripts", "{03
 EndProject
 Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "Lib", "Lib\Lib.fsproj", "{FFFA5C22-C9BE-4FE8-8F1F-44C08D5B9181}"
 EndProject
+Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "2022", "2022\2022.fsproj", "{6C74C87C-D743-4107-928D-972EC18D37E0}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -136,6 +138,18 @@ Global
 		{FFFA5C22-C9BE-4FE8-8F1F-44C08D5B9181}.Release|x64.Build.0 = Release|Any CPU
 		{FFFA5C22-C9BE-4FE8-8F1F-44C08D5B9181}.Release|x86.ActiveCfg = Release|Any CPU
 		{FFFA5C22-C9BE-4FE8-8F1F-44C08D5B9181}.Release|x86.Build.0 = Release|Any CPU
+		{6C74C87C-D743-4107-928D-972EC18D37E0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6C74C87C-D743-4107-928D-972EC18D37E0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6C74C87C-D743-4107-928D-972EC18D37E0}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{6C74C87C-D743-4107-928D-972EC18D37E0}.Debug|x64.Build.0 = Debug|Any CPU
+		{6C74C87C-D743-4107-928D-972EC18D37E0}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{6C74C87C-D743-4107-928D-972EC18D37E0}.Debug|x86.Build.0 = Debug|Any CPU
+		{6C74C87C-D743-4107-928D-972EC18D37E0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6C74C87C-D743-4107-928D-972EC18D37E0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6C74C87C-D743-4107-928D-972EC18D37E0}.Release|x64.ActiveCfg = Release|Any CPU
+		{6C74C87C-D743-4107-928D-972EC18D37E0}.Release|x64.Build.0 = Release|Any CPU
+		{6C74C87C-D743-4107-928D-972EC18D37E0}.Release|x86.ActiveCfg = Release|Any CPU
+		{6C74C87C-D743-4107-928D-972EC18D37E0}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
