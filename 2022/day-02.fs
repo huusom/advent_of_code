@@ -1,4 +1,4 @@
-module AdventOfCode.``2021``.``02``
+module AdventOfCode.``2022``.``02``
 
 #if INTERACTIVE
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
@@ -9,45 +9,78 @@ open FsUnit.Xunit
 open Xunit
 open AdventOfCode.Lib
 
-let parser =
+let source = File.load 2
+
+let test =
+    @"A Y
+B X
+C Z"
+    |> split nl
+
+type Game =
+    | Rock
+    | Paper
+    | Scissors
+
+let parse input =
+    let map =
+        function
+        | "A"
+        | "X" -> Rock
+        | "B"
+        | "Y" -> Paper
+        | _ -> Scissors
+
+    match input with
+    | Rx "(\w) (\w)" [ i; j ] -> (map i), (map j)
+    | x -> huh x
+
+let value =
     function
-    | Rx "(forward) (\d+)" [ d; a ] -> (d, int a)
-    | Rx "(down) (\d+)" [ d; a ] -> (d, int a)
-    | Rx "(up) (\d+)" [ d; a ] -> (d, int a)
-    | s -> failwithf "Huh: %s?" s
+    | Rock -> 1
+    | Paper -> 2
+    | Scissors -> 3
 
-let source = File.loadWith parser 2
+let score game =
+    match game with
+    | Rock, Paper -> 6
+    | Rock, Scissors -> 0
+    | Paper, Rock -> 0
+    | Paper, Scissors -> 6
+    | Scissors, Rock -> 6
+    | Scissors, Paper -> 0
+    | _ -> 3
+    |> (+) (value (snd game))
 
-let navigate (x, y) =
-    function
-    | ("forward", a) -> (x + a, y)
-    | ("down", a) -> (x, y + a)
-    | ("up", a) -> (x, y - a)
-    | s -> failwithf "Huh: '%A'?" s
-
-
-let navigateWithAim (x, y, a) =
-    function
-    | ("forward", v) -> (x + v, y + v * a, a)
-    | ("down", v) -> (x, y, a + v)
-    | ("up", v) -> (x, y, a - v)
-    | s -> failwithf "Huh: '%A'?" s
-
+let errata game = 
+    match game  with 
+    | other, Paper -> other, other
+    | Rock, Rock -> Rock, Scissors
+    | Paper, Rock -> Paper, Rock
+    | Scissors, Rock -> Scissors, Paper
+    | Rock, Scissors -> Rock, Paper
+    | Paper, Scissors -> Paper, Scissors
+    | Scissors, Scissors -> Scissors, Rock
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Fact>]
+    [<Literal>]
+    let skip = ""
+
+    [<Fact(Skip = skip)>]
     let ``have source file`` () = source |> should not' (be None)
 
-    [<Fact>]
+    [<Fact(Skip = skip)>]
     let ``puzzle 1 is correct`` () =
         source
-        |> Seq.fold navigate (0, 0)
-        |> fun (x, y) -> x * y
-        |> should equal 1962940
+        |> Seq.map parse
+        |> Seq.sumBy score
+        |> should equal 13009
 
-    [<Fact>]
-    let ``puzzle 2 is correct`` () =
+
+    [<Fact(Skip = skip)>]
+    let ``puzzle 2 is correct`` () = 
         source
-        |> Seq.fold navigateWithAim (0, 0, 0)
-        |> fun (x, y, _) -> x * y
-        |> should equal 1813664422
+        |> Seq.map (parse >> errata)
+        |> Seq.sumBy score
+        |> should equal 10398
+ 
