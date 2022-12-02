@@ -3,6 +3,7 @@
     <TargetFramework>net6.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
+    <None Include="InputUtil.fsx" />
     <None Include="Sandbox.fsx" />
     <Compile Include="Utils.fs" />
     <Compile Include="File.fs" />

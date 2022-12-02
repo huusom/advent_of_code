@@ -44,12 +44,10 @@ let value =
 let score game =
     match game with
     | Rock, Paper -> 6
-    | Rock, Scissors -> 0
-    | Paper, Rock -> 0
     | Paper, Scissors -> 6
     | Scissors, Rock -> 6
-    | Scissors, Paper -> 0
-    | _ -> 3
+    | a, b when a = b  -> 3
+    | _ -> 0 
     |> (+) (value (snd game))
 
 let errata game = 
