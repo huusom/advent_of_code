@@ -1,4 +1,4 @@
-module AdventOfCode.``2021``.``24``
+module AdventOfCode.``2022``.``24``
 
 #if INTERACTIVE
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
