@@ -12,6 +12,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".scripts", ".scripts", "{03
 	ProjectSection(SolutionItems) = preProject
 		scripts\get-input.fsx = scripts\get-input.fsx
 		scripts\Get-InputFile.ps1 = scripts\Get-InputFile.ps1
+		scripts\scratch.fsx = scripts\scratch.fsx
 	EndProjectSection
 EndProject
 Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "Lib", "Lib\Lib.fsproj", "{FFFA5C22-C9BE-4FE8-8F1F-44C08D5B9181}"
