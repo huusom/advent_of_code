@@ -79,13 +79,18 @@ module Tree =
             | Some v -> Some v
             | None -> tryFind pred (right z)
 
-module Grid = 
-    let get data (x,y) = Array2D.get data x y
-    let set data (x,y) v = 
-        Array2D.set data x y v 
-        data 
+//module Grid = 
+//    let width = Array2D.base1 
+//    let height = Array2D.base2
 
-    let clamp data (x,y) = 
-        let x' = x |> max 0 |> min (Array2D.base1 data)
-        let y' = x |> max 0 |> min (Array2D.base2 data)
-        x', y'
+//    let get grid (x,y) = Array2D.get grid x y
+    
+//    let set grid (x,y) v = 
+//        Array2D.set grid x y v 
+//        grid 
+
+//    let clamp grid (x,y) = 
+//        let x' = x |> max 0 |> min (width grid)
+//        let y' = y |> max 0 |> min (height grid)
+//        x', y'
+
