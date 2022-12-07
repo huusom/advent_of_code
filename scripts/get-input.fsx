@@ -17,10 +17,13 @@ let getString (client: System.Net.Http.HttpClient) (url: string) =
     |> Async.AwaitTask
     |> Async.RunSynchronously
 
-let toUrl year day =
-    sprintf "https://adventofcode.com/%i/day/%i/input" year day
-
 let year = System.DateTime.Now.Year
 let day = System.DateTime.Now.Day
 
-toUrl year day |> getString client
+let url = sprintf "https://adventofcode.com/%i/day/%i/input" year day
+let path = sprintf @".\..\%i\inputs\%02i.txt" year day
+
+let input = getString client url
+
+
+System.IO.File.WriteAllText(path, input)
