@@ -25,7 +25,7 @@ let is_nice_1 line =
 
     has_three_vowels && douple_letters && not_contains
 
-let is_nice_2 line =
+let is_nice_2 (line : string) =
     let x = Regex.IsMatch(line, @"(\w\w)\w*\1")
     let y = Regex.IsMatch(line, @"(\w)\w\1")
     x && y
