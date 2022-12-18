@@ -26,7 +26,7 @@ let parse input =
 
 let forest = test |> parse
 
-let visible (forest: int array2d) (r, c) =
+let visible (forest: int [,]) (r, c) =
     let t = forest[r, c]
     let f = Array.exists (fun i -> i >= t)
 
@@ -43,7 +43,7 @@ let visible (forest: int array2d) (r, c) =
     | _ -> 1)
 
 
-let scenic (forest: int array2d) (r, c) =
+let scenic (forest: int [,]) (r, c) =
     let t = forest[r, c]
     let f s =
         match Seq.tryFindIndex (fun t' -> t' >= t) s with
