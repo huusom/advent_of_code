@@ -79,18 +79,118 @@ module Tree =
             | Some v -> Some v
             | None -> tryFind pred (right z)
 
-//module Grid = 
-//    let width = Array2D.base1 
-//    let height = Array2D.base2
+module Grid =
 
-//    let get grid (x,y) = Array2D.get grid x y
-    
-//    let set grid (x,y) v = 
-//        Array2D.set grid x y v 
-//        grid 
+    let size g =
+        (Array2D.length2 g), (Array2D.length1 g)
 
-//    let clamp grid (x,y) = 
-//        let x' = x |> max 0 |> min (width grid)
-//        let y' = y |> max 0 |> min (height grid)
-//        x', y'
+    let row (g: char [,]) r = g[r, *]
+    let col (g: char [,]) c = g[*, c]
 
+    let inside g (x, y) =
+        let w, h = size g
+        x >= 0 && x < w && y >= 0 && y < h
+
+    let init (w, h) (initializer: int -> int -> char) = Array2D.init h w initializer
+
+    let neighbors g (x, y) =
+        [ (x + 1, y)
+          (x - 1, y)
+          (x, y + 1)
+          (x, y - 1) ]
+        |> List.filter (inside g)
+
+    let ofStrings: seq<string> -> char [,] = array2D
+
+    let toString g =
+        let _, h = size g
+
+        [ for r in 0 .. (h - 1) -> row g r ]
+        |> List.map System.String
+        |> String.concat System.Environment.NewLine
+
+    let coords g =
+        let w, h = size g
+
+        seq {
+            for x in 0 .. (w - 1) do
+                for y in 0 .. (h - 1) do
+                    (x, y)
+        }
+
+    let get g (x, y) = Array2D.get g y x
+
+    let set c g (x, y) =
+        Array2D.set g y x c
+        g
+
+    let find g (ch: char) =
+        g |> coords |> Seq.find ((get g) >> (=) ch)
+
+    let astarSearch g eval start goal =
+        let heuristic (x1, y1) (x2, y2) = abs (x1 - x2) + abs (y1 - y2)
+
+        let frontier = System.Collections.Generic.PriorityQueue<int * int, int>()
+        let from = System.Collections.Generic.Dictionary<int * int, int * int>()
+        let cost = System.Collections.Generic.Dictionary<int * int, int>()
+
+        frontier.Enqueue(start, 0)
+        from[start] <- start
+        cost[start] <- 0
+
+        while frontier.Count > 0 && frontier.Peek() <> goal do
+            let current = frontier.Dequeue()
+
+            for n in neighbors g current do
+                match eval g current n with
+                | None -> ()
+                | Some c ->
+                    let nc = c + cost[current]
+
+                    if not (cost.ContainsKey n) || nc < cost[n] then
+                        cost[n] <- nc
+                        let p = nc + (heuristic n goal)
+                        frontier.Enqueue(n, p)
+                        from[n] <- current
+
+        if (from.ContainsKey goal) then
+            Seq.unfold (fun p -> let n = from[p] in if p = n then None else Some(n, n)) goal
+            |> Seq.rev
+            |> Seq.toList
+            |> Some
+        else
+            None
+
+    let djikstraSeach g eval start goal =
+        let heuristic (x1, y1) (x2, y2) = abs (x1 - x2) + abs (y1 - y2)
+
+        let frontier = System.Collections.Generic.PriorityQueue<int * int, int>()
+        let from = System.Collections.Generic.Dictionary<int * int, int * int>()
+        let cost = System.Collections.Generic.Dictionary<int * int, int>()
+
+        frontier.Enqueue(start, 0)
+        from[start] <- start
+        cost[start] <- 0
+
+        while frontier.Count > 0 && frontier.Peek() <> goal do
+            let current = frontier.Dequeue()
+
+            for n in neighbors g current do
+                match eval g current n with
+                | None -> ()
+                | Some c ->
+                    let nc = c + cost[current]
+
+                    if not (cost.ContainsKey n) || nc < cost[n] then
+                        cost[n] <- nc
+                        let p = nc
+                        frontier.Enqueue(n, p)
+                        from[n] <- current
+
+        if (from.ContainsKey goal) then
+            Seq.unfold (fun p -> let n = from[p] in if p = n then None else Some(n, n)) goal
+            |> Seq.rev
+            |> Seq.toList
+            |> Some
+        else
+            None
