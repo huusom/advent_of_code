@@ -47,35 +47,33 @@ type Items = System.Collections.Generic.List<BigInteger>
 
 type Monkey =
     { items: Items
-      test: BigInteger
+      test: bigint
       if_true: int
       if_false: int
       operation: string
-      mutable inspected: int }
+      mutable inspected: bigint }
 
 
-let bint n = n |> int |> BigInteger
+let to_bigint n = n |> int |> bigint
 
 let parse (input: string array) =
     { items =
         [ for m in System.Text.RegularExpressions.Regex.Matches(input[1], "(\\d+)") do
-              bint (m.Groups[1].Value) ]
+              to_bigint (m.Groups[1].Value) ]
         |> Items
-      test = bint (input[ 3 ].Substring(21))
+      test = to_bigint (input[ 3 ].Substring(21))
       if_true = int (input[ 4 ].Substring(29))
       if_false = int (input[ 5 ].Substring(30))
       operation = input[ 2 ].Substring(19)
-      inspected = 0 }
+      inspected = bigint.Zero }
 
 
 let eval worry monkey =
-    let calc n = n / worry
-
     let score =
         match monkey.operation with
-        | Rx @"old \* (\d+)" [ n ] -> Seq.map (fun i -> calc (i * (bint n))) monkey.items
-        | Rx @"old \+ (\d+)" [ n ] -> Seq.map (fun i -> calc (i + (bint n))) monkey.items
-        | "old * old" -> Seq.map (fun i -> calc (i * i)) monkey.items
+        | Rx @"old \* (\d+)" [ n ] -> Seq.map (fun i -> worry (i * (to_bigint n))) monkey.items
+        | Rx @"old \+ (\d+)" [ n ] -> Seq.map (fun i -> worry (i + (to_bigint n))) monkey.items
+        | "old * old" -> Seq.map (fun i -> worry (i * i)) monkey.items
         | x -> huh x
 
     score
@@ -99,45 +97,54 @@ let round worry (monkeys: Monkey array) n =
         for (m, i) in score do
             monkeys[ m ].items.Add (i)
 
-        monkey.inspected <- monkey.inspected + monkey.items.Count
+        monkey.inspected <- monkey.inspected + (bigint monkey.items.Count)
         monkey.items.Clear()
-
-    if (n % 100) = 0 then printf "%i " n
-    if (n % 1000 = 0) then print n monkeys
 
     monkeys
 
-let exec (worry : int) rounds input =
-    let start =
-        input
-        |> Seq.chunkBySize 7
-        |> Seq.map parse
-        |> Seq.toArray
-
+let exec worry rounds input =
     [ 1..rounds ]
-    |> List.fold (round (BigInteger worry)) start
+    |> List.fold (round worry) input
     |> Seq.map (fun m -> m.inspected)
     |> Seq.sortDescending
     |> Seq.take 2
     |> Seq.reduce (*)
+
+let monkeys =
+    source
+    |> Seq.chunkBySize 7
+    |> Seq.map parse
+    |> Seq.toArray
 
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
     [<Literal>]
     let skip = ""
 
+    let monkeys =
+        source
+        |> Seq.chunkBySize 7
+        |> Seq.map parse
+        |> Seq.toArray
+
     [<Fact(Skip = skip)>]
     let ``have source file`` () = source |> should not' (be None)
 
     [<Fact(Skip = skip)>]
-    let ``puzzle 1 is correct`` () = 
-        source
-        |> exec 3 20 
-        |> should equal 54036 
+    let ``puzzle 1 is correct`` () =
+        let worry (b: BigInteger) = b / (bigint 3)
+
+        monkeys |> exec worry 20 |> should equal 54036
 
     [<Fact(Skip = skip)>]
-    let ``puzzle 2 is correct`` () = 
-        source
-        |> exec 1 10000
-        |> should equal 54036 
+    let ``puzzle 2 is correct`` () =
+        let modulo =
+            monkeys
+            |> Seq.map (fun m -> m.test)
+            |> Seq.reduce (*)
 
+        let worry (b: BigInteger) = b % modulo
+
+        monkeys
+        |> exec worry 10000
+        |> should equal (bigint 13237873355UL)
