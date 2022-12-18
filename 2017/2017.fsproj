@@ -31,6 +31,7 @@
     <Compile Include="day-22.fs" />
     <Compile Include="day-23.fs" />
     <Compile Include="day-24.fs" />
+    <Compile Include="day-25.fs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="FsUnit.xUnit" Version="4.1.0" />

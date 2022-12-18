@@ -7,7 +7,7 @@ System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 
 open FsUnit.Xunit
 open Xunit
-open AdventOfCode.Tools
+open AdventOfCode.Lib
 
 let source = File.load 25
 
