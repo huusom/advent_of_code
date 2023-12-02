@@ -31,19 +31,19 @@ let test =
 18  8 23 26 20
 22 11 13  6  5
  2  0 12  3  7"
-    |> split nl
+    |> Text.splitOn nl
 
 type pos = int * int
 type board = pos list * Map<string, pos>
 
 exception Found of int
 
-let get_numbers source = Seq.head source |> split ','
+let get_numbers source = Seq.head source |> Text.splitOn ','
 
 let to_board input =
     ([]: (int * int) list),
     input
-    |> Seq.mapi (fun y row -> row |> Seq.mapi (fun x n -> (trim n), (x, y)))
+    |> Seq.mapi (fun y row -> row |> Seq.mapi (fun x n -> (Text.trim n), (x, y)))
     |> Seq.concat
     |> Map.ofSeq
 

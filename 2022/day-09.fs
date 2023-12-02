@@ -20,7 +20,7 @@ R 4
 D 1
 L 5
 R 2"
-    |> split nl
+    |> Text.splitOn nl
 
 type Knot = int * int
 

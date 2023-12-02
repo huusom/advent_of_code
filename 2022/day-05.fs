@@ -45,7 +45,7 @@ let run mover n input  =
     |> Seq.map to_moves
     |> Seq.fold mover (to_crates n input)
     |> Array.map (Seq.head)
-    |> stringify
+    |> Text.toString
 
 let crateMover_9000 (crates: Stack []) (n, f, t) =
     for _ in 1..n do

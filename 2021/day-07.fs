@@ -9,7 +9,7 @@ open FsUnit.Xunit
 open Xunit
 open AdventOfCode.Lib
 
-let source = File.text 7 |> split ',' |> Seq.map int
+let source = File.text 7 |> Text.splitOn ',' |> Seq.map int
 
 let mi = Seq.min source
 let ma = Seq.max source

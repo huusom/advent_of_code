@@ -18,7 +18,7 @@ abcryxxl
 accszExk
 acctuvwj
 abdefghi"
-    |> split nl
+    |> Text.splitOn nl
 
 let move (g: char [,]) f t =
     let valueOf p =

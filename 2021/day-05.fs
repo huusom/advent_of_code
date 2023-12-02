@@ -79,16 +79,16 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
     [<Fact>]
     let ``test 1`` () =
         test
-        |> split nl
-        |> Seq.map (trim >> parse)
+        |> Text.splitOn nl
+        |> Seq.map (Text.trim >> parse)
         |> count_overlap lines
         |> should equal 5
 
     [<Fact>]
     let ``test 2`` () =
         test
-        |> split nl
-        |> Seq.map (trim >> parse)
+        |> Text.splitOn nl
+        |> Seq.map (Text.trim >> parse)
         |> count_overlap lines_with_diags
         |> should equal 12
 

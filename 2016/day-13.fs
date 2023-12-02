@@ -6,68 +6,69 @@ System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 #endif
 
 open FsUnit.Xunit
-open Xunit
 open AdventOfCode.Lib
-
-let source = File.load 13
-
-module Grid =
-    type Grid = char [,]
-
-    let size (grid: Grid) =
-        (Array2D.length2 grid), (Array2D.length1 grid)
-
-    let rows (grid: Grid) =
-        let (_, h) = size grid
-        seq { for y in 0 .. (h - 1) -> grid[y, *] }
-
-    let columns (grid: Grid) =
-        let (w, _) = size grid
-        seq { for x in + 0 .. (w - 1) -> grid[*, x] }
-
-    let debug (grid: Grid) =
-        grid
-        |> rows
-        |> Seq.iter (
-            Seq.map (sprintf "%O")
-            >> String.concat "\u2009"
-            >> printfn "%s"
-        )
-
-        grid
-
-    let init width height initializer =
-        Array2D.init height width (fun y x -> initializer x y) :> Grid
-
-    let get (grid: Grid) (x, y) = Array2D.get grid y x
-
-    let set (grid: Grid) (x, y) c =
-        Array2D.set grid y x c
-        grid
-
-let rec countBits n =
-    if n = 0 then
-        0
-    else
-        1 + countBits (n &&& (n - 1))
-
-let location number x y =
-    let bits = countBits (x * x + 3 * x + 2 * x * y + y + y * y + number)
-    if (bits &&& 1) = 1 then '#' else '.'
+open Xunit
 
 
-let g = Grid.init 10 7 (location 10) |> Grid.debug
+let source = File.text 13 |> int
 
+let is_wall n (x, y) =
+    System.Convert.ToString(x * x + 3 * x + 2 * x * y + y + y * y + n, 2)
+    |> Seq.sumBy (int)
+    |> fun c -> c % 2 = 0
+
+let is_bound (w, h) (x, y) = x >= 0 && x < w && y >= 0 && y < h
+
+let neighboors num size (x, y) =
+    [ x - 1, y; x + 1, y; x, y - 1; x, y + 1 ]
+    |> List.filter (is_bound size)
+    |> List.filter (is_wall num)
+
+let cost =
+    function
+    | (1, 1) -> 0
+    | _ -> 1
+
+let breadth_first start neighboors cost =
+    let visited = System.Collections.Generic.Dictionary<int * int, int>()
+    let queue = System.Collections.Generic.Queue<int * int>()
+
+    visited.Add(start, cost start)
+    queue.Enqueue(start)
+
+    while queue.Count > 0 do
+        let current = queue.Dequeue()
+        let value = visited[current]
+
+        for next in neighboors current |> Seq.filter (visited.ContainsKey >> not) do
+            visited.Add(next, value + (cost next))
+            queue.Enqueue(next)
+
+    visited
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = "Not Yet!"
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``have source file`` () = source |> should not' (be None)
 
-    [<Fact(Skip = skip)>]
-    let ``puzzle 1 is correct`` () = ()
+    [<Fact>]
+    let ``puzzle 1 is correct`` () =
+        let start = 1, 1
+        let num = 1350
+        let size = 50, 50
 
-    [<Fact(Skip = skip)>]
-    let ``puzzle 2 is correct`` () = ()
+        let v = breadth_first start (neighboors num size) cost
+        v[31, 39] |> should equal 92
+
+
+    [<Fact>]
+    let ``puzzle 2 is correct`` () =
+        let start = 1, 1
+        let num = 1350
+        let size = 50, 50
+
+        breadth_first start (neighboors num size) cost
+        |> Seq.filter (function
+            | KeyValue(_, i) when i <= 50 -> true
+            | _ -> false)
+        |> Seq.length
+        |> should equal 124

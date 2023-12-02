@@ -18,7 +18,7 @@ type Game =
 
 
 let parse input =
-    let data = input |> split ','
+    let data = input |> Text.splitOn ','
 
     { turn = data.Length
       spoken = data |> Array.last |> int

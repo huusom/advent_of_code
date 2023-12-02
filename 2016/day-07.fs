@@ -37,7 +37,7 @@ let ssl (sn, hn: string) =
     sn
     |> Seq.windowed 3
     |> Seq.choose (function
-        | [| a; c; b |] when a = b && a <> c -> Some(stringify [ c; a; c ])
+        | [| a; c; b |] when a = b && a <> c -> Some(Text.toString [ c; a; c ])
         | _ -> None)
     |> Seq.exists hn.Contains
 

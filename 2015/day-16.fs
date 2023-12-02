@@ -17,7 +17,7 @@ let parse =
     | Rx "(Sue \d+): (.+)" [ s; k ] ->
         s,
         (k
-         |> split ','
+         |> Text.splitOn ','
          |> Seq.map
              (function
              | Rx "(\w+): (\d+)" [ n; d ] -> n, (int d)
@@ -36,7 +36,7 @@ goldfish: 5
 trees: 3
 cars: 2
 perfumes: 1"
-    |> split '\n'
+    |> Text.splitOn '\n'
     |> Seq.map
         (function
         | Rx "(\w+): (\d+)" [ n; d ] -> n, (int d)

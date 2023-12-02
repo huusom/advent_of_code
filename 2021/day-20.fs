@@ -25,7 +25,7 @@ let input =
 ##..#
 ..#..
 ..###"
-    |> split nl
+    |> Text.splitOn nl
     |> prep
 
 let deltas =

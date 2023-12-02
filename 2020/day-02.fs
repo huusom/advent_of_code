@@ -16,7 +16,7 @@ let rx = Regex(@"(\d+)-(\d+) ([a-z]): (.*\3.*)")
 
 let mapping line = 
     line
-    |> tokenize rx
+    |> Text.tokenize rx
     |> Option.map (fun a -> (int) a.[0], (int) a.[1], a.[2], a.[3])
 
 let isvalid_1 (a, b, c, d) = 

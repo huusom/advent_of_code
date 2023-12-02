@@ -10,7 +10,7 @@ open Xunit
 open AdventOfCode.Lib
 
 let parse input =
-    input |> Seq.map (trim >> Seq.map (int >> (+) -48)) |> array2D
+    input |> Seq.map (Text.trim >> Seq.map (int >> (+) -48)) |> array2D
 
 let source = File.load 11 |> parse
 

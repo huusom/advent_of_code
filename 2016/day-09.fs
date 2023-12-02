@@ -16,13 +16,13 @@ let rec decompress (s: string) =
     match s.IndexOf '(' with
     | -1 -> s.Length
     | i ->
-        let _, r = s /. i
+        let _, r =Text.splitAt i s 
 
         let j = r.IndexOf ')'
 
         let m =
             r.Substring(1, j - 1)
-            |> split 'x'
+            |> Text.splitOn 'x'
             |> Array.map int
 
         i
@@ -34,13 +34,13 @@ let rec decompress' (s: string) =
     match s.IndexOf '(' with
     | -1 -> uint64 s.Length
     | i ->
-        let _, r = s /. i
+        let _, r = Text.splitAt i s 
 
         let j = r.IndexOf ')'
 
         let m =
             r.Substring(1, j - 1)
-            |> split 'x'
+            |> Text.splitOn 'x'
             |> Array.map int
 
         (uint64 i)

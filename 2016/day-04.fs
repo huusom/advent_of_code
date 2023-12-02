@@ -43,7 +43,7 @@ let find x (a, b, _) =
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
     [<Literal>]
-    let skip = "Not Yet!"
+    let skip = ""
 
     [<Fact(Skip = skip)>]
     let ``have source file`` () = source |> should not' (be None)

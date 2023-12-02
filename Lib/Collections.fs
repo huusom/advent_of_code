@@ -162,8 +162,6 @@ module Grid =
             None
 
     let djikstraSeach g eval start goal =
-        let heuristic (x1, y1) (x2, y2) = abs (x1 - x2) + abs (y1 - y2)
-
         let frontier = System.Collections.Generic.PriorityQueue<int * int, int>()
         let from = System.Collections.Generic.Dictionary<int * int, int * int>()
         let cost = System.Collections.Generic.Dictionary<int * int, int>()

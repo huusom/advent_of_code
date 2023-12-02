@@ -19,7 +19,7 @@ let parse_fields =
     | x -> huh x
 
 let get_fields input = Seq.map parse_fields input
-let get_ticket input = input |> split ',' |> Array.map int
+let get_ticket input = input |> Text.splitOn ',' |> Array.map int
 let get_nearby input = Array.map get_ticket input
 let exists set n = Set.contains n set
 
@@ -40,7 +40,7 @@ nearby tickets:
 3,9,18
 15,1,5
 5,14,9"
-    |> split nl
+    |> Text.splitOn nl
 
 let test_fields = get_fields test.[0..2]
 let test_ticket = get_ticket test.[5]

@@ -14,10 +14,10 @@ System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 let source = AdventOfCode.Lib.File.load 4
 
 let add map (token:string) =
-    let kv = token |> split ':'
+    let kv = token |> Text.splitOn ':'
     Map.add kv.[0] kv.[1] map
 
-let insert map line = line |> split ' ' |> Seq.fold (add) map
+let insert map line = line |> Text.splitOn ' ' |> Seq.fold (add) map
 
 let parse passports line =
     match passports with
@@ -33,7 +33,7 @@ let rules kv =
     | ("iyr", v) -> v |> between 2010 2020
     | ("eyr", v) -> v |> between 2020 2030
     | ("hgt", h) ->
-        match h /. (h.Length - 2) with
+        match Text.splitAt (h.Length - 2) h with
         | (v, "cm") -> v |> between 150 193
         | (v, "in") -> v |> between 59 76
         | _ -> false

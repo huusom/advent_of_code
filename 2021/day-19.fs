@@ -160,7 +160,7 @@ let input =
 891,-625,532
 -652,-548,-490
 30,-46,-14"
-    |> split nl
+    |> Text.splitOn nl
     |> parse
 
 let add = (Array.map2 (-))

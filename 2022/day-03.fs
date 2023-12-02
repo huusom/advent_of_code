@@ -28,7 +28,7 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
     [<Fact(Skip = skip)>]
     let ``puzzle 1 is correct`` () =
         source
-        |> Seq.map (fun s -> substrings (s.Length / 2) s)
+        |> Seq.map (fun s -> Text.splitAt (s.Length / 2) s)
         |> Seq.map (fun (l, r) -> Set.intersect (Set.ofSeq l) (Set.ofSeq r))
         |> Seq.concat
         |> Seq.sumBy eval

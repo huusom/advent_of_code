@@ -14,7 +14,7 @@ let source = File.load 8
 let show g =
     let h = Array2D.length1 g
 
-    [ for y in 0 .. (h - 1) -> stringify g[y, *] ]
+    [ for y in 0 .. (h - 1) -> Text.toString g[y, *] ]
     |> String.concat System.Environment.NewLine
 
 let step g l =

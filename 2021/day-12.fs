@@ -16,7 +16,7 @@ let update table =
     | x -> huh x
 
 let parse input =
-    let tokens = input |> Seq.map (split '-' >> Array.map trim)
+    let tokens = input |> Seq.map (Text.splitOn '-' >> Array.map Text.trim)
     let table = tokens |> Seq.fold update Map.empty
     tokens |> Seq.map Array.rev |> Seq.fold update table
 
@@ -73,7 +73,7 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
             b-d
             A-end
             b-end"
-            |> split nl
+            |> Text.splitOn nl
             |> parse
             |> traverse blocked
 

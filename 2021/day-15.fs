@@ -23,8 +23,8 @@ let input =
 3125421639
 1293138521
 2311944581"
-    |> split nl
-    |> Seq.map trim
+    |> Text.splitOn nl
+    |> Seq.map Text.trim
     |> array2D
     |> Array2D.map (int >> (+) -48)
 

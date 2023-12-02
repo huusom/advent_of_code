@@ -54,7 +54,7 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
                  65210)>]
     let ``puzzle 1 tests`` (source, phases, expected) =
         phases
-        |> split ','
+        |> Text.splitOn ','
         |> Seq.map (int)
         |> loop (parse source)
         |> should equal expected
@@ -69,7 +69,7 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
                  18216)>]
     let ``puzzle 2 tests`` (source, phases, expected) =
         phases
-        |> split ','
+        |> Text.splitOn ','
         |> Seq.toList
         |> List.map (int >> gen source)
         |> eval 0

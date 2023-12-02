@@ -34,7 +34,7 @@ let load input =
     { empty<int> with mem = input |> Seq.toArray }
 
 let parse input =
-    input |> split ',' |> Seq.map int |> load
+    input |> Text.splitOn ',' |> Seq.map int |> load
 
 let get_output prg = prg.output
 

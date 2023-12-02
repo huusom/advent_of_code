@@ -15,7 +15,7 @@ let source = File.load 14
 let test =
     @"498,4 -> 498,6 -> 496,6
 503,4 -> 502,4 -> 502,9 -> 494,9"
-    |> split nl
+    |> Text.splitOn nl
 
 let tokenize (line: string) =
     line.Split([| " -> "; "," |], System.StringSplitOptions.RemoveEmptyEntries)

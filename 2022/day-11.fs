@@ -40,7 +40,7 @@ Monkey 3:
   Test: divisible by 17
     If true: throw to monkey 0
     If false: throw to monkey 1"
-    |> split nl
+    |> Text.splitOn nl
 
 open System.Numerics
 type Items = System.Collections.Generic.List<BigInteger>

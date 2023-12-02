@@ -17,7 +17,7 @@ let test =
 65332
 33549
 35390"
-    |> split nl
+    |> Text.splitOn nl
 
 let parse input =
     input

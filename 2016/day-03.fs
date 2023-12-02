@@ -13,7 +13,7 @@ let source = File.load 3
 
 let tokenize input =
     input
-    |> Text.splitRemoveEmpty ' '
+    |> Text.splitOnRemoveEmpty ' '
     |> Seq.map (int)
 
 let possible (input: int seq) =

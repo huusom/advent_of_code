@@ -15,7 +15,7 @@ let test =
     @"noop
 addx 3
 addx -5"
-    |> split nl
+    |> Text.splitOn nl
 
 let large =
     @"addx 15
@@ -164,7 +164,7 @@ addx -11
 noop
 noop
 noop"
-    |> split nl
+    |> Text.splitOn nl
 
 let state = System.Collections.Generic.Dictionary<int, int>()
 
@@ -194,7 +194,7 @@ let render (state: System.Collections.Generic.Dictionary<int, int>) =
           [ for x in (y * 40 + 1) .. (y * 40 + 40) do
                 state[x] ] ]
     |> List.map (List.mapi (fun i x -> if abs (x - i) <= 1 then '#' else '.'))
-    |> List.map stringify
+    |> List.map Text.toString
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
     [<Literal>]

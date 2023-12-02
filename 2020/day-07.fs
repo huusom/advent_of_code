@@ -15,11 +15,8 @@ let source = AdventOfCode.Lib.File.load 07
 
 let rx = Regex @"(\d+) (\w+ \w+) bags?"
 
-let create_rule line =
-    let name =
-        line
-        /. (line.IndexOf(' ', line.IndexOf(' ') + 1))
-        |> fst
+let create_rule (line: string) =
+    let name = Text.splitAt (line.IndexOf(' ', line.IndexOf(' ') + 1)) line |> fst
 
     let system =
         rx.Matches(line)
@@ -30,17 +27,11 @@ let create_rule line =
 
 
 let lookup rules name =
-    rules
-    |> Seq.filter (snd >> Map.containsKey name)
-    |> Seq.map fst
+    rules |> Seq.filter (snd >> Map.containsKey name) |> Seq.map fst
 
 let rec find rules name =
     let names = lookup rules name
-    names
-    |> Seq.map (find rules)
-    |> Seq.concat
-    |> Seq.append names
-    |> Seq.distinct
+    names |> Seq.map (find rules) |> Seq.concat |> Seq.append names |> Seq.distinct
 
 let rec calc (rules: Map<string, Map<string, int>>) (name, value) =
     match Map.tryFind name rules with
@@ -66,14 +57,9 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
     [<Fact>]
     let ``puzzle 1 is correct`` () =
         let rules = source |> Seq.map create_rule
-        find rules "shiny gold"
-        |> Seq.length
-        |> should equal 197
+        find rules "shiny gold" |> Seq.length |> should equal 197
 
     [<Fact>]
-    let ``puzzle 2 is correct`` () = 
+    let ``puzzle 2 is correct`` () =
         let rules = source |> Seq.map create_rule |> Map.ofSeq
-        calc rules ("shiny gold", 1)
-        |> List.tail
-        |> List.sum
-        |> should equal 85324
+        calc rules ("shiny gold", 1) |> List.tail |> List.sum |> should equal 85324

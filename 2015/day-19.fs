@@ -64,8 +64,8 @@ let rev cal =
     { cal with
           Replacements =
               cal.Replacements
-              |> List.map (fun (a, b) -> (strRev b), (strRev a))
-          Starting = cal.Starting |> strRev }
+              |> List.map (fun (a, b) -> (Text.rev b), (Text.rev a))
+          Starting = cal.Starting |> Text.rev }
 
 let reduce cal =
     let rx =

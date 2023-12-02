@@ -17,8 +17,8 @@ let parse =
 
 let source =
     File.text 1
-    |> split ','
-    |> Seq.map (trim >> parse)
+    |> Text.splitOn  ','
+    |> Seq.map (Text.trim >> parse)
 
 let next (h, (x, y)) (d, s) =
     match (h + d + 4) % 4 with

@@ -3,7 +3,6 @@
     <TargetFramework>net7.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
-    <None Include="InputUtil.fsx" />
     <Compile Include="Utils.fs" />
     <Compile Include="File.fs" />
     <Compile Include="Text.fs" />

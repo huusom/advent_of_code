@@ -7,9 +7,6 @@
     <ProjectReference Include="..\Lib\Lib.fsproj" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="inputs\*.txt">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
     <Compile Include="day-01.fs" />
     <Compile Include="day-02.fs" />
     <Compile Include="day-03.fs" />

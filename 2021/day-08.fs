@@ -48,7 +48,7 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
     [<Fact(Skip = skip)>]
     let ``puzzle 1 is correct`` () =
         source
-        |> Seq.map (split ' ')
+        |> Seq.map (Text.splitOn ' ')
         |> Seq.collect (fun a -> a.[11..])
         |> Seq.filter
             (fun s ->

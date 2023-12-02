@@ -12,7 +12,7 @@ System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 
 
 let steps move =
-    match substrings 1 move with
+    match Text.splitAt 1 move with
     | ("R", num) ->
         seq {
             for _ in 1 .. (int num) do
@@ -42,7 +42,7 @@ let forward tokens =
     |> Seq.scan (fun (a, b) (c, d) -> (a + c, b + d)) (0, 0)
     |> Seq.tail
 
-let tokenize = split ','
+let tokenize = Text.splitOn ','
 
 let intersect a b =
     let a' = Set.ofSeq a

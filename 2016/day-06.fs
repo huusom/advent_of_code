@@ -15,7 +15,7 @@ let correct f input =
     input 
     |> Seq.transpose
     |> Seq.map (Seq.countBy id >> f snd >> fst)
-    |> stringify
+    |> Text.toString
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
     [<Literal>]

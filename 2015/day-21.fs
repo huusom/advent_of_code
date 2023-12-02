@@ -24,7 +24,7 @@ let combine g1 g2 =
 
 let parse =
     function
-    | Rx "(\w+[^:] ?\+?\d?)\s+(\d+)\s+(\d+)\s+(\d+)" [ n; c; d; a ] -> gear (trim n) (int c) (int d) (int a)
+    | Rx "(\w+[^:] ?\+?\d?)\s+(\d+)\s+(\d+)\s+(\d+)" [ n; c; d; a ] -> gear (Text.trim n) (int c) (int d) (int a)
     | s -> failwithf "Huh: '%s'" s
 
 let weapons =
@@ -33,7 +33,7 @@ let weapons =
       Warhammer    25     6       0
       Longsword    40     7       0
       Greataxe     74     8       0"
-    |> split '\n'
+    |> Text.splitOn '\n'
     |> Seq.map parse
 
 let armors =
@@ -43,7 +43,7 @@ let armors =
       Bandedmail   75     0       4
       Platemail   102     0       5
       None          0     0       0"
-    |> split '\n'
+    |> Text.splitOn '\n'
     |> Seq.map parse
 
 let rings =
@@ -54,7 +54,7 @@ let rings =
       Defense +2   40     0       2
       Defense +3   80     0       3
       None          0     0       0"
-    |> split '\n'
+    |> Text.splitOn '\n'
     |> Seq.map parse
 
 let success gear =

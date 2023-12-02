@@ -15,7 +15,7 @@ let test =
     @"A Y
 B X
 C Z"
-    |> split nl
+    |> Text.splitOn nl
 
 type Game =
     | Rock

@@ -9,7 +9,7 @@ open FsUnit.Xunit
 open Xunit
 open AdventOfCode.Lib
 
-let source = File.text 6 |> split ',' |> Seq.map int
+let source = File.text 6 |> Text.splitOn ',' |> Seq.map int
 
 let next (arr : int64 array) _ = 
     [| 
@@ -37,7 +37,7 @@ let all_fishies days timers =
     timers |> Seq.map (Array.get memoize) |> Seq.sum
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    let fishes = "3,4,3,1,2" |> split ',' |> Seq.map int
+    let fishes = "3,4,3,1,2" |> Text.splitOn ',' |> Seq.map int
 
     [<Theory>]
     [<InlineData(18, 26L)>]
