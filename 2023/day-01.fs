@@ -32,13 +32,8 @@ let createLookup items lookup =
 
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = ""
 
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () =
         let lookup = createLookup [ 1..9 ] Map.empty
 
@@ -47,7 +42,7 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
         source |> solveWith lookup pattern |> should equal 53974
 
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () =
         let numbers = Text.splitOn ' ' "one two three four five six seven eight nine"
         let lookup = Map.empty |> createLookup numbers |> createLookup [ 1..9 ]

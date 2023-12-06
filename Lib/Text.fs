@@ -24,6 +24,12 @@ let tokenize (rx: Regex) line =
         |> Seq.toArray
         |> Some
 
+let select (rx: Regex) input =
+    rx.Matches(input)
+    |> Seq.collect (fun m -> m.Groups |> Seq.tail)
+    |> Seq.map (fun g -> g.Value)
+
+
 let trim (a: string) = a.Trim()
 
 let rev (a: string) =

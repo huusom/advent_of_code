@@ -27,8 +27,8 @@ module Term =
     let read =
         function
         | Dummy -> 0, Dummy
-        | Single (h :: t) -> h, Single t
-        | Double ((h :: t), o) -> h, Double(t, o)
+        | Single(h :: t) -> h, Single t
+        | Double((h :: t), o) -> h, Double(t, o)
         | Queue q -> q.Dequeue(), Queue q
         | x -> failwithf "WTF: %A" x
 
@@ -36,7 +36,7 @@ module Term =
         function
         | Dummy -> Dummy
         | Single l -> Single(l @ [ v ])
-        | Double (i, o) -> Double(i, v :: o)
+        | Double(i, o) -> Double(i, v :: o)
         | Queue q ->
             q.Enqueue v
             Queue q
@@ -45,15 +45,14 @@ module Term =
         match prg.T with
         | Dummy -> []
         | Single l -> l
-        | Double (_, o) -> List.rev o
+        | Double(_, o) -> List.rev o
         | Queue q -> List.ofSeq q
 
     let double l = Double(l, [])
     let single l = Single l
 
     let queue l =
-        System.Collections.Generic.Queue<sz>(l: sz list)
-        |> Queue
+        System.Collections.Generic.Queue<sz>(l: sz list) |> Queue
 
 module Op =
     open AdventOfCode.Lib
@@ -61,7 +60,7 @@ module Op =
     let map str = str |> Seq.rev |> Seq.toList
 
     let eval code =
-        match code /. 3 with
+        match Text.splitAt 3 code with
         | _, "99" -> STOP
         | par, "01" -> map par |> ADD
         | par, "02" -> map par |> MULT
@@ -118,12 +117,20 @@ module Program =
     let jump_if_true p0 p1 prg =
         let a = peek prg 1 p0
         let b = peek prg 2 p1
-        if a <> 0 then { prg with P = b } else { prg with P = &prg + 3 }
+
+        if a <> 0 then
+            { prg with P = b }
+        else
+            { prg with P = &prg + 3 }
 
     let jump_if_not_true p0 p1 prg =
         let a = peek prg 1 p0
         let b = peek prg 2 p1
-        if a = 0 then { prg with P = b } else { prg with P = &prg + 3 }
+
+        if a = 0 then
+            { prg with P = b }
+        else
+            { prg with P = &prg + 3 }
 
     let less_than p0 p1 p2 prg =
         let a = peek prg 1 p0
@@ -157,7 +164,8 @@ module Program =
         let code = sprintf "%05i" (prg >> 0)
         let op = Op.eval code
 
-        if (enabled) then printfn "[%05i] %A" &prg op
+        if (enabled) then
+            printfn "[%05i] %A" &prg op
 
         match op with
         | STOP -> prg
