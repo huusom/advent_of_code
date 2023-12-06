@@ -8,36 +8,27 @@ System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 open FsUnit.Xunit
 open Xunit
 open AdventOfCode.Lib
+open System.Text.RegularExpressions
 
 let source = File.load 01
 
-let sumOf (sq: char seq) =
-    let a = (sq |> Seq.head |> int) - 48
-    let b = (sq |> Seq.last |> int) - 48
-    a * 10 + b
+let solveWith lookup pattern input =
+    let sum line =
+        let a =
+            Map.tryFind (Regex.Match(line, pattern).Value) lookup |> Option.defaultValue 0
 
-let solveWith selector (input: string seq) =
-    input |> Seq.map selector |> Seq.sumBy sumOf
+        let b =
+            Map.tryFind (Regex.Match(line, pattern, RegexOptions.RightToLeft).Value) lookup
+            |> Option.defaultValue 0
 
+        a * 10 + b
 
-let lookup =
-    "one two three four five six seven eight nine".Split ' '
-    |> Seq.mapi (fun v k -> k, (char (v + 49)))
-    |> Map.ofSeq
+    input |> Seq.sumBy sum
 
-let rx =
-    lookup.Keys
-    |> String.concat "|"
-    |> sprintf "(\d|%s)"
-    |> System.Text.RegularExpressions.Regex
-
-let rec selector input =
-    match rx.Match input with
-    | m when not m.Success -> []
-    | m when m.Value.Length = 1 -> m.Value[0] :: (selector (input.Substring(m.Index + m.Length)))
-    | m ->
-        (Map.find m.Value lookup)
-        :: (selector (input.Substring(m.Index + m.Length - 2)))
+let createLookup items lookup =
+    items
+    |> Seq.mapi (fun i n -> ((string) n), (i + 1))
+    |> Seq.fold (fun m (k, v) -> Map.add k v m) lookup
 
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
@@ -49,9 +40,18 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
 
     [<Fact(Skip = skip)>]
     let ``puzzle 1 is correct`` () =
-        solveWith (Seq.filter System.Char.IsDigit) source |> should equal 53974
+        let lookup = createLookup [ 1..9 ] Map.empty
+
+        let pattern = @"\d"
+
+        source |> solveWith lookup pattern |> should equal 53974
 
 
     [<Fact(Skip = skip)>]
     let ``puzzle 2 is correct`` () =
-        solveWith selector source |> should equal 52840
+        let numbers = Text.splitOn ' ' "one two three four five six seven eight nine"
+        let lookup = Map.empty |> createLookup numbers |> createLookup [ 1..9 ]
+
+        let pattern = numbers |> String.concat "|" |> (+) @"\d|"
+
+        source |> solveWith lookup pattern |> should equal 52840
