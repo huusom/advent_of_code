@@ -32,9 +32,6 @@ let findNumbers input =
     |> Seq.mapi (fun i l -> rx.Matches l |> Seq.map (fun m -> m.Index, i, m.Value))
     |> Seq.concat
 
-let matrix = array2D test
-
-
 let neighboors matrix (x, y, number: string) =
     let y_min = max 0 (y - 1)
     let y_max = min (Array2D.length2 matrix) (y + 1)
@@ -71,13 +68,7 @@ let chooseGear m (x, y, number: string) =
 
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = "Not Yet!"
-
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () =
         let m = array2D source
 
@@ -88,10 +79,7 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
         |> Seq.sum
         |> should equal 522726
 
-
-
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () =
         let m = array2D source
 

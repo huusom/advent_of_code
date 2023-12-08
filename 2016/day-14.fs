@@ -9,7 +9,7 @@ open FsUnit.Xunit
 open Xunit
 open AdventOfCode.Lib
 open System.Security.Cryptography
-
+open FSharp.Collections.ParallelSeq
 
 let source = File.load 14
 
@@ -47,12 +47,12 @@ let compute_pad salt stretch =
     while set_idx.Count < 64 && current < 1000000 do
         let hash = sprintf "%s%i" salt current |> compute_hash stretch
 
-        match hash |> Seq.windowed 3 |> Seq.tryFind all_equal |> Option.map Array.head with
+        match hash |> Seq.windowed 3 |> PSeq.tryFind all_equal |> Option.map Array.head with
         | None -> ()
         | Some three ->
             map_idx <- Map.add three (current :: (Map.find three map_idx)) map_idx
 
-            let fives = hash |> Seq.windowed 5 |> Seq.filter all_equal
+            let fives = hash |> Seq.windowed 5 |> PSeq.filter all_equal
 
             if fives |> Seq.isEmpty |> not then
                 for five in fives do
@@ -68,9 +68,10 @@ let compute_pad salt stretch =
     set_idx |> Set.toList |> List.sort
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
+    [<Fact(Timeout = 5 * 1000)>]
     let ``puzzle 1 is correct`` () =
         compute_pad "ihaygndm" 0 |> List.item 63 |> should equal 15035
 
-    [<Fact(Skip = "Long running!")>]
+    [<Fact(Timeout = 5 * 1000)>]
     let ``puzzle 2 is correct`` () =
         compute_pad "ihaygndm" 2016 |> List.item 63 |> should equal 19968

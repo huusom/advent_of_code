@@ -33,9 +33,6 @@ let puzzle_2 =
 
 type Test(output: ITestOutputHelper) =
     [<Fact>]
-    let ``have source file`` () = source |> should not' (equal "")
-
-    [<Fact>]
     let ``puzzle 1 is correct`` () = puzzle_1 |> should equal 74
 
     [<Fact>]

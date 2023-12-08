@@ -2,7 +2,9 @@ module AdventOfCode.``2016``.``20``
 
 #if INTERACTIVE
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
+
 #load @"..\Lib\references.fsx"
+#time
 #endif
 
 open FsUnit.Xunit
@@ -17,49 +19,48 @@ let test =
 4-7"
     |> Text.splitOn '\n'
 
-let parse (line: string) =
-    let [| a; b |] = line.Split '-'
-    (uint a), (uint b)
+let parse input =
+    input
+    |> Seq.map (Text.splitOn '-')
+    |> Seq.choose (function
+        | [| a; b |] -> Some((uint32 a), (uint32 b))
+        | _ -> None)
+    |> Seq.sortBy fst
+    |> Seq.toArray
 
 
-let pairsOf items =
-    items |> Seq.map parse |> Seq.sortBy fst |> List.ofSeq
+let reduce items (a, b) =
+    match items with
+    | [] -> [ a, b ]
+    | (a', b') :: rst ->
+        printfn "%A %A" (a', b') (a, b)
+        if (b' + 1u) >= a then
+            (a', (max b b')) :: rst
+        else
+            (a, b) :: (a', b') :: rst
 
 
-let rec collapse items  =
-    function
-    | [] -> items 
-    | [x] -> x::items 
-    | (a,b)::(c,d)::rst when (b + 1u) >= c -> collapse ((a,d)::items) rst
-    | x::rst -> collapse (x::items) rst 
-
-let rec reduce items = 
-    let collapsed = collapse [] items 
-    if collapsed.Length < items.Length 
-    then collapsed |> List.sortBy fst |> reduce 
-    else items 
-
-let rec count max_value = 
-    function 
-    | [] -> 0u
-    | [_,b]  -> max_value - b 
-    | (_,b)::(c,d)::rst -> c - b + count max_value ((c,d)::rst)
-
-test |> pairsOf |> reduce
-source |> pairsOf |> reduce |> count System.UInt32.MaxValue
+source
+|> parse
+|> Seq.fold reduce []
+|> Seq.take 3
 
 
 
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = "Not Yet!"
 
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
+    [<Fact>]
+    let ``puzzle 1 is correct`` () =
+        source
+        |> parse
+        |> Seq.fold reduce []
+        |> Seq.last
+        |> snd
+        |> (+) 1u
+        |> should equal 14975795u
 
-    [<Fact(Skip = skip)>]
-    let ``puzzle 1 is correct`` () = ()
 
-    [<Fact(Skip = skip)>]
+
+    [<Fact>]
     let ``puzzle 2 is correct`` () = ()

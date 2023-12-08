@@ -61,10 +61,6 @@ let valid r_min g_min b_min (r_values, g_values, b_values) =
 
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-
-    [<Fact>]
-    let ``have source file`` () = source |> should not' (be None)
-
     [<Fact>]
     let ``puzzle 1 is correct`` () =
         source

@@ -46,18 +46,12 @@ let copiesOf (n, winning, numbers) =
     |> fun l -> List.init l ((+) n)
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = "Not Yet!"
-
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () =
         source |> Seq.map parse |> Seq.map pointsOf |> Seq.sum |> should equal 27845
 
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () =
         let input = source
         let length = Seq.length input
