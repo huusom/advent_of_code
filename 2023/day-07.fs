@@ -3,7 +3,7 @@ module AdventOfCode.``2023``.``07``
 #if INTERACTIVE
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 
-#load @"..\Lib\references.fsx"
+#load @"../Lib/references.fsx"
 #time
 #endif
 

@@ -5,7 +5,7 @@ open System.IO
 
 
 let download path day = 
-    let cookie = Cookie("session", System.IO.File.ReadAllText @"..\cookie.txt", "/", ".adventofcode.com")
+    let cookie = Cookie("session", System.IO.File.ReadAllText @"../cookie.txt", "/", ".adventofcode.com")
 
     let cookieContainer = CookieContainer()
     cookieContainer.Add(cookie)
@@ -29,7 +29,7 @@ let download path day =
 
 
 let load (day: int) =
-    let path = sprintf @"inputs\%02i.txt" day  
+    let path = sprintf @"inputs/%02i.txt" day  
 
     if not (File.Exists path) then 
         download path day 
@@ -45,7 +45,7 @@ let load (day: int) =
 let loadWith parser day = load day |> Seq.map parser
 
 let text (day: int) = 
-    let path = sprintf @"inputs\%02i.txt" day  
+    let path = sprintf @"inputs/%02i.txt" day  
 
     if not (File.Exists path) then 
         download path day 

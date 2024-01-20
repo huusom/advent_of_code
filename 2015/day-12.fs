@@ -3,7 +3,7 @@ module AdventOfCode.``2015``.``12``
 
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 
-#load @"..\Lib\references.fsx"
+#load @"../Lib/references.fsx"
 #endif
 
 

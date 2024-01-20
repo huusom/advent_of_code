@@ -5,7 +5,7 @@ open FsUnit.Xunit
 
 
 #if INTERACTIVE
-#load @"..\Lib\references.fsx"
+#load @"../Lib/references.fsx"
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 #endif
 

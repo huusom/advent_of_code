@@ -2,7 +2,7 @@ module AdventOfCode.``2017``.``20``
 
 #if INTERACTIVE
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
-#load @"..\Lib\references.fsx"
+#load @"../Lib/references.fsx"
 #endif
 
 open FsUnit.Xunit

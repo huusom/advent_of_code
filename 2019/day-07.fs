@@ -6,7 +6,7 @@ open AdventOfCode.``2019``.IntCode
 open AdventOfCode.Lib
 
 #if INTERACTIVE
-#load @"..\Lib\references.fsx"
+#load @"../Lib/references.fsx"
 #load "IntCode.fs"
 
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__

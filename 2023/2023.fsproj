@@ -9,6 +9,9 @@
 	  <Content Include="inputs\*.txt">
 		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
 	  </Content>
+    <Content Include="../cookie.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
 	<ItemGroup>
 		<Compile Include="day-*.fs" />

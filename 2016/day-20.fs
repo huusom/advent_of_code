@@ -3,7 +3,7 @@ module AdventOfCode.``2016``.``20``
 #if INTERACTIVE
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 
-#load @"..\Lib\references.fsx"
+#load @"../Lib/references.fsx"
 #time
 #endif
 
@@ -19,31 +19,25 @@ let test =
 4-7"
     |> Text.splitOn '\n'
 
-let parse input =
-    input
-    |> Seq.map (Text.splitOn '-')
-    |> Seq.choose (function
-        | [| a; b |] -> Some((uint32 a), (uint32 b))
-        | _ -> None)
-    |> Seq.sortBy fst
-    |> Seq.toArray
+let parse =
+    function
+    | Rx @"(\d+)-(\d+)" [ a; b ] -> Some(uint32 a, uint32 b)
+    | _ -> None
 
+let rec reduce pairs =
+    let rec eval =
+        function
+        | (a, b) :: (c, d) :: [] when (b + 1u) >= c -> [ a, (max b d) ]
+        | (a, b) :: (c, d) :: tl when (b + 1u) >= c -> (a, (max b d)) :: (eval tl)
+        | hd :: tl -> hd :: (eval tl)
+        | one -> one
 
-let reduce items (a, b) =
-    match items with
-    | [] -> [ a, b ]
-    | (a', b') :: rst ->
-        printfn "%A %A" (a', b') (a, b)
-        if (b' + 1u) >= a then
-            (a', (max b b')) :: rst
-        else
-            (a, b) :: (a', b') :: rst
+    let pairs' = pairs |> eval
 
-
-source
-|> parse
-|> Seq.fold reduce []
-|> Seq.take 3
+    if pairs'.Length = pairs.Length then
+        pairs' |> List.take (pairs'.Length - 1)
+    else
+        reduce pairs'
 
 
 
@@ -53,14 +47,25 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
     [<Fact>]
     let ``puzzle 1 is correct`` () =
         source
-        |> parse
-        |> Seq.fold reduce []
-        |> Seq.last
-        |> snd
-        |> (+) 1u
+        |> Seq.choose parse
+        |> Seq.sortBy fst 
+        |> Seq.toList 
+        |> reduce
+        |> List.head 
+        |> snd 
+        |> (+) 1u 
         |> should equal 14975795u
 
 
-
     [<Fact>]
-    let ``puzzle 2 is correct`` () = ()
+    let ``puzzle 2 is correct`` () = 
+        source
+        |> Seq.choose parse
+        |> Seq.sortBy fst 
+        |> Seq.toList 
+        |> reduce
+        |> List.reduce (fun (c, m) (a, b) -> (c + a - m - 1u), b) 
+        |> fst 
+        |> should equal 101u 
+
+

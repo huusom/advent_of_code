@@ -7,7 +7,7 @@ open System
 open AdventOfCode.Lib
 
 #if INTERACTIVE
-#load @"..\Lib\references.fsx"
+#load @"../Lib/references.fsx"
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 #endif
 
