@@ -42,6 +42,7 @@ let step g l =
 
         for x in 0 .. (w - 1) do
             g[y, (x + p) % w] <- t[x]
+    | _ -> huh l 
 
     g
 

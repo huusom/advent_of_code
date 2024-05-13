@@ -3,7 +3,6 @@
 open System.Net
 open System.IO
 
-
 let download path day = 
     let cookie = Cookie("session", System.IO.File.ReadAllText @"../cookie.txt", "/", ".adventofcode.com")
 
