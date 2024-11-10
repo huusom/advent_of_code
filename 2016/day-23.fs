@@ -94,14 +94,6 @@ let run halt prog =
         |> ignore
     prog
     
-#time 
-let p = File.load 23 |> load 
-p.mem[0] <- 12
-let halt i prog =   prog.p >= prog.code.Length 
-run halt p
-
-
-
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
     [<Literal>]
     let skip = ""

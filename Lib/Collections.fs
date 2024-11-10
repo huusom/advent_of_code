@@ -203,6 +203,32 @@ module Grid =
         else
             None
 
+module SparseGrid =
+    type T = System.Collections.Generic.Dictionary<(int * int), char>
+
+    let ofSeq input =
+        let grid = T()
+
+        for k, v in input do
+            grid[k] <- v
+
+        grid
+
+    let toString (grid: T) (x, y) (w, h) =
+        let sb = System.Text.StringBuilder()
+
+        for y' in y .. (h + y) do
+            for x' in x .. (w + x) do
+                if grid.ContainsKey(x', y') then
+                    sb.Append(grid[x', y'])
+                else
+                    sb.Append '.'
+                |> ignore
+
+            sb.AppendLine() |> ignore
+
+        sb.ToString()
+
 
 module Graph = 
     open System.Collections.Generic
