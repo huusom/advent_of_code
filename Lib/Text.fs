@@ -29,7 +29,6 @@ let select (rx: Regex) input =
     |> Seq.collect (fun m -> m.Groups |> Seq.tail)
     |> Seq.map (fun g -> g.Value)
 
-
 let trim (a: string) = a.Trim()
 
 let rev (a: string) =

@@ -1,19 +1,22 @@
-﻿let splitWhen predicate list =
-    let folder state t =
-        if predicate t then
-            [] :: state
-        else
-            (t :: state.Head) :: state.Tail
+﻿#load "../Lib/Collections.fs"
+open AdventOfCode.Lib.Collections
 
-    list 
-    |> List.fold folder [ [] ] 
-    |> List.map List.rev
-    |> List.rev
+let grid = array2D [ 
+    [ 1; 1; 1; 1; 1 ]
+    [ 1; 9; 9; 9; 1 ]
+    [ 1; 1; 1; 9; 1 ]
+    [ 1; 9; 1; 1; 1 ]
+    [ 1; 1; 1; 1; 1 ]
+]
 
-splitWhen ((=) " ") ["abceadfapaq"; "asdqwedasca"; " "; "asdasqyhgahfgasdsadasda"]
-splitWhen ((=) " ") [ ]
-splitWhen ((=) " ") [ "abc" ]
-splitWhen ((=) "x") ["abceadfapaq"; "asdqwedasca"; " "; "asdasqyhgahfgasdsadasda"]
+let start = (0, 0)
+let goal = (4, 4)
 
+grid
+|> Graph.dijkstra (fun _ i -> i)
+|> Graph.search start goal  
 
+grid 
+|> Graph.astar (fun _ i -> i)
+|> Graph.search start goal
 

@@ -1,5 +1,10 @@
 module AdventOfCode.``2015``.``04``
 
+#if INTERACTIVE
+#load @"../Lib/references.fsx"
+System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
+#endif
+
 open FsUnit.Xunit
 open Xunit
 
@@ -9,12 +14,9 @@ open System.Security.Cryptography
 open Xunit.Abstractions
 open AdventOfCode.Lib
 
-#if INTERACTIVE
-#load @"../Lib/references.fsx"
-System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
-#endif
 
-let source = File.text 4
+let source = (File.text 4).Trim()
+
 
 let md5 = MD5.Create()
 

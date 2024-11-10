@@ -80,18 +80,17 @@ module Tree =
             | None -> tryFind pred (right z)
 
 module Grid =
-
     let size g =
         (Array2D.length2 g), (Array2D.length1 g)
 
-    let row (g: char [,]) r = g[r, *]
-    let col (g: char [,]) c = g[*, c]
+    let row<'a> (g: 'a [,]) r = g[r, *]
+    let col<'a> (g: 'a [,]) c = g[*, c]
 
     let inside g (x, y) =
         let w, h = size g
         x >= 0 && x < w && y >= 0 && y < h
 
-    let init (w, h) (initializer: int -> int -> char) = Array2D.init h w initializer
+    let init<'a> (w, h) (initializer: int -> int -> 'a) = Array2D.init h w initializer
 
     let neighbors g (x, y) =
         [ (x + 1, y)
@@ -124,8 +123,19 @@ module Grid =
         Array2D.set g y x c
         g
 
-    let find g (ch: char) =
-        g |> coords |> Seq.find ((get g) >> (=) ch)
+    let pretty (f: 'a -> string)  g = 
+        let s = System.Text.StringBuilder() 
+        let w, h = size g 
+
+        for y in [0..(h-1)] do 
+            for x in [0..(w-1)] do 
+                get g (x,y) |> f |> s.Append |> ignore
+            s.AppendLine() |> ignore
+
+        s.ToString()
+
+    let find g v =
+        g |> coords |> Seq.find ((get g) >> (=) v)
 
     let astarSearch g eval start goal =
         let heuristic (x1, y1) (x2, y2) = abs (x1 - x2) + abs (y1 - y2)
@@ -193,28 +203,50 @@ module Grid =
         else
             None
 
-module SparseGrid =
-    type T = System.Collections.Generic.Dictionary<(int * int), char>
 
-    let ofSeq input =
-        let grid = T()
+module Graph = 
+    open System.Collections.Generic
+    type G<'l> = {
+        neighbors : 'l -> 'l list 
+        heuristic : 'l -> 'l -> int 
+        cost: 'l -> 'l -> int 
+    }
 
-        for k, v in input do
-            grid[k] <- v
+    let search<'l when 'l : equality>  start goal graph = 
+        let queue = PriorityQueue<'l, int>()
+        let costs = Dictionary<'l, int>() // cost from start to each position
+        let from = Dictionary<'l, 'l>() // to reconstruct path
+        costs[start] <- 0 
+        queue.Enqueue(start, graph.heuristic start goal)
+        while queue.Count > 0 && queue.Peek() <> goal do 
+            let current = queue.Dequeue() 
+            for neighbor in graph.neighbors current do 
+                let movement = graph.cost current neighbor 
+                let tentative = costs[current] + movement 
+                match costs.TryGetValue neighbor with 
+                | true, currentCost when tentative >= currentCost -> () 
+                | _ -> 
+                    costs[neighbor] <- tentative
+                    from[neighbor] <- current
+                    queue.Enqueue(neighbor, tentative + graph.heuristic neighbor goal)
 
-        grid
+        let rec reconstruct pos path =
+            match from.TryGetValue pos with
+            | true, parent -> reconstruct parent (pos :: path)
+            | _ -> pos :: path
 
-    let toString (grid: T) (x, y) (w, h) =
-        let sb = System.Text.StringBuilder()
+        if queue.Count = 0 
+        then None 
+        else reconstruct goal [] |> Some
+        
+    let dijkstra cost grid = {
+        neighbors = Grid.neighbors grid 
+        heuristic = fun _ _ -> 0
+        cost = fun c n -> cost (grid[fst c, snd c]) (grid[fst n, snd n])
+    }
 
-        for y' in y .. (h + y) do
-            for x' in x .. (w + x) do
-                if grid.ContainsKey(x', y') then
-                    sb.Append(grid[x', y'])
-                else
-                    sb.Append '.'
-                |> ignore
-
-            sb.AppendLine() |> ignore
-
-        sb.ToString()
+    let astar cost grid = {
+        neighbors = Grid.neighbors grid 
+        heuristic = fun a b -> abs (fst a - fst b) + abs (snd a - snd b)
+        cost = fun c n -> cost (grid[fst c, snd c]) (grid[fst n, snd n])
+    }

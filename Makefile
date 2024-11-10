@@ -1,13 +1,14 @@
-ROOT_DIR:=$(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
-DEVCONTAINER=/home/huusom/.config/Code/User/globalStorage/ms-vscode-remote.remote-containers/cli-bin/devcontainer
+# Default to current year and day if not provided
+YEAR ?= $(shell date +%Y)
+DAY ?= $(shell date +%d | xargs printf "%02d")
 
-.EXPORT_ALL_VARIABLES:
-DOCKER_HOST=unix:///run/user/1000/docker.sock
+.PHONY: all get user
+all: get
 
-.PHONY devcontainer:
-   
-devcontainer:
-	$(DEVCONTAINER) open $(ROOT_DIR)
+get:
+	@echo "Running aocli for year $(YEAR), day $(DAY)"
+	@./aocli -y $(YEAR) --day $(DAY) get
+	@mv input.txt "./$(YEAR)/inputs/$(DAY).txt"
 
-
-
+user:
+	@./aocli user

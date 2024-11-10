@@ -4,10 +4,10 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Utils.fs" />
-    <Compile Include="File.fs" />
+    <Compile Include="Collections.fs" />
     <Compile Include="Text.fs" />
     <Compile Include="Math.fs" />
-    <Compile Include="Collections.fs" />
+    <Compile Include="File.fs" />
     <None Include="references.fsx" />
   </ItemGroup>
   <ItemGroup>

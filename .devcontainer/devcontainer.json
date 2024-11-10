@@ -1,9 +1,10 @@
 // For format details, see https://aka.ms/devcontainer.json. For config options, see the
 // README at: https://github.com/devcontainers/templates/tree/main/src/dotnet-fsharp
 {
-	"name": "F# (.NET)",
+	"name": "advent_of_code",
 	// Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
 	"image": "mcr.microsoft.com/devcontainers/dotnet:1-8.0-bookworm",
+	"runArgs": ["--env-file",".devcontainer/devcontainer.env"],
 
 	// Features to add to the dev container. More info: https://containers.dev/features.
 	// "features": {},
@@ -15,16 +16,11 @@
 			// Add the IDs of extensions you want installed when the container is created.
 			"extensions": [
 				"Ionide.Ionide-fsharp",
-				"ms-dotnettools.csharp"
+				"ms-dotnettools.csharp",
+				"ms-vscode.makefile-tools"
 			]
 		}
 	},
-	"features": {
-		"ghcr.io/devcontainers/features/powershell:1": {
-			"version": "latest"
-		}
-	},
-
 	// Use 'forwardPorts' to make a list of ports inside the container available locally.
 	// "forwardPorts": [],
 

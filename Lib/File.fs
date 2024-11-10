@@ -54,6 +54,7 @@ let text (day: int) =
     then
         path
         |> File.ReadAllText
+        |> fun s -> s.Trim()
     else    
         ""
 

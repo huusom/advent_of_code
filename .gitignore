@@ -443,3 +443,6 @@ references.nuget.fsx
 
 ## cookie.txt
 cookie.txt
+aocli
+input.txt
+.devcontainer/devcontainer.env
