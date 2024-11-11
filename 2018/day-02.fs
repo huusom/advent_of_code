@@ -11,11 +11,9 @@ open AdventOfCode.Lib
 
 let source = File.load 02
 
-
-
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
     [<Literal>]
-    let skip = "Not Yet!"
+    let skip = ""
 
     [<Fact(Skip = skip)>]
     let ``have source file`` () = source |> should not' (be None)
