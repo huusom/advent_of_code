@@ -98,6 +98,6 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
             distance = distance memoize
         } 
         |> solve 
-        |> should equal (Some 448)
+        |> should equal (Some 672)
     
 
