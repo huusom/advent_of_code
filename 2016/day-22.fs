@@ -27,26 +27,17 @@ let parse =
     | Rx "/dev/grid/node-x(\\d+)-y(\\d+)\\s+(\\d+)T\\s+(\\d+)T\\s+(\\d+)T\\s+\\d+%" [INT x; INT y; INT size; INT used; INT avail] -> (x,y),{ Size = size; Used = used; Avail = avail }
     | x -> huh x 
 
-let test = 
-    @"/dev/grid/node-x0-y0   10T    8T     2T   80%
-/dev/grid/node-x0-y1   11T    6T     5T   54%
-/dev/grid/node-x0-y2   32T   28T     4T   87%
-/dev/grid/node-x1-y0    9T    7T     2T   77%
-/dev/grid/node-x1-y1    8T    0T     8T    0%
-/dev/grid/node-x1-y2   11T    7T     4T   63%
-/dev/grid/node-x2-y0   10T    6T     4T   60%
-/dev/grid/node-x2-y1    9T    8T     1T   88%
-/dev/grid/node-x2-y2    9T    6T     3T   66%"
-    |> Text.splitOn nl 
- 
-let data = source
-
-let grid = 
-    data 
-    |> Seq.map parse
+// create datacenter 
+let center =
+    source
+    |> Seq.map parse 
     |> Map.ofSeq
 
-let pretty_print grid (w,h) big = 
+// get size
+let w, h = center.Keys |> Seq.fold (fun (x1, y1) (x2, y2) -> (max x1 x2), (max y1 y2)) (0,0)
+
+// helper function to print the center and large nodes
+let print big grid  = 
 
     let pretty loc = 
         match Map.find loc grid with 
@@ -60,39 +51,35 @@ let pretty_print grid (w,h) big =
             (x,y) |> pretty |> printf "%s"
         printfn ""
 
-let big = grid |> Map.values |> Seq.map (fun n -> n.Used) |> Seq.distinct |> Seq.sort |> Seq.tail |> Seq.pairwise |> Seq.maxBy (fun (a,b) -> b/a) |> snd 
-let w,h = grid.Keys |> Seq.fold (fun a b -> (max (fst a) (fst b)), (max (snd a) (snd b))) (0,0)
-let (x, y)  = grid |> Map.findKey (fun k  n -> n.Used = 0)
-let wall_x = 
-    grid 
-    |> Map.values 
-    |> Seq.filter (fun n -> n.Used >= big )
-    |> Seq.map (fun n -> Map.findKey (fun _ n' -> n' = n) grid)
-    |> Seq.minBy fst 
-    |> fst 
-
-
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
     [<Fact>]
     let ``puzzle 1 is correct`` () = 
-        let center = 
-            source
-            |> Seq.skip 2
-            |> Seq.map parse
-            |> List.ofSeq
+        let mutable sum = 0
 
-        seq {
-        for a',a in center do 
-            if a.Used <> 0 then 
-                for b',b in center do 
-                    if a' <> b' && b.Avail >= a.Used then 
-                        yield a,b 
-        }
-        |> Seq.length
-        |> should equal 987
+        for KeyValue(a, a') in center do 
+            for KeyValue(b, b') in center do
+                if a'.Used <> 0 && (a <> b) && b'.Avail > a'.Used then  
+                    sum <- sum + 1
+        sum |> should equal 987
 
     [<Fact>]
     let ``puzzle 2 is correct`` () = 
+        // find biggest used value 
+        let big = center |> Map.values |> Seq.map (fun n -> n.Used) |> Seq.distinct |> Seq.sort |> Seq.tail |> Seq.pairwise |> Seq.maxBy (fun (a,b) -> b/a) |> snd 
+
+        // find the node with no used space
+        let (x, y) = center |> Map.findKey (fun k  n -> n.Used = 0)
+
+        // find the x coordinate of the leftmost node with big usage
+        let wall_x = 
+            center 
+            |> Map.values 
+            |> Seq.filter (fun n -> n.Used >= big )
+            |> Seq.map (fun n -> Map.findKey (fun _ n' -> n' = n) center)
+            |> Seq.minBy fst 
+            |> fst 
+
+
         (x - (wall_x-1)) // move left pass the wall 
         |> (+) y // move up 
         |> (+) (w-1-1) // move right until just before G
