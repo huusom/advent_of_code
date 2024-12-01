@@ -8,6 +8,8 @@ let nl = '\n'
 
 let (=~) p (i:string)  = Regex.IsMatch(i, p)
 
+let (|Int|_|) input = match System.Int32.TryParse (input:string) with | true, i -> Some i | _ -> None  
+
 let (|Rx|_|) pattern input =
     let m = Regex(pattern).Match(input)
 

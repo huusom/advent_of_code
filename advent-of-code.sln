@@ -10,7 +10,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".root", ".root", "{E051F7A2
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".scripts", ".scripts", "{03B8DBD0-60BF-4042-BFF2-C0F2D37215C1}"
 	ProjectSection(SolutionItems) = preProject
-		scripts\Get-InputFile.ps1 = scripts\Get-InputFile.ps1
+		scripts\day-00.fs = scripts\day-00.fs
 	EndProjectSection
 EndProject
 Project("{6EC3EE1D-3C4E-46DD-8F32-0CC8E7565705}") = "Lib", "Lib\Lib.fsproj", "{FFFA5C22-C9BE-4FE8-8F1F-44C08D5B9181}"
@@ -32,6 +32,8 @@ EndProject
 Project("{6EC3EE1D-3C4E-46DD-8F32-0CC8E7565705}") = "2022", "2022\2022.fsproj", "{6C74C87C-D743-4107-928D-972EC18D37E0}"
 EndProject
 Project("{6EC3EE1D-3C4E-46DD-8F32-0CC8E7565705}") = "2023", "2023\2023.fsproj", "{6973A34F-248E-4266-8F29-B20C00156425}"
+EndProject
+Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "2024", "2024\2024.fsproj", "{4A7120B8-D75E-4AF8-AFA9-BE73ED6A456F}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -163,6 +165,18 @@ Global
 		{6973A34F-248E-4266-8F29-B20C00156425}.Release|x64.Build.0 = Release|Any CPU
 		{6973A34F-248E-4266-8F29-B20C00156425}.Release|x86.ActiveCfg = Release|Any CPU
 		{6973A34F-248E-4266-8F29-B20C00156425}.Release|x86.Build.0 = Release|Any CPU
+		{4A7120B8-D75E-4AF8-AFA9-BE73ED6A456F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4A7120B8-D75E-4AF8-AFA9-BE73ED6A456F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4A7120B8-D75E-4AF8-AFA9-BE73ED6A456F}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{4A7120B8-D75E-4AF8-AFA9-BE73ED6A456F}.Debug|x64.Build.0 = Debug|Any CPU
+		{4A7120B8-D75E-4AF8-AFA9-BE73ED6A456F}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{4A7120B8-D75E-4AF8-AFA9-BE73ED6A456F}.Debug|x86.Build.0 = Debug|Any CPU
+		{4A7120B8-D75E-4AF8-AFA9-BE73ED6A456F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4A7120B8-D75E-4AF8-AFA9-BE73ED6A456F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4A7120B8-D75E-4AF8-AFA9-BE73ED6A456F}.Release|x64.ActiveCfg = Release|Any CPU
+		{4A7120B8-D75E-4AF8-AFA9-BE73ED6A456F}.Release|x64.Build.0 = Release|Any CPU
+		{4A7120B8-D75E-4AF8-AFA9-BE73ED6A456F}.Release|x86.ActiveCfg = Release|Any CPU
+		{4A7120B8-D75E-4AF8-AFA9-BE73ED6A456F}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

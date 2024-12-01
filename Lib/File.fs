@@ -28,33 +28,15 @@ let download path day =
 
 
 let load (day: int) =
-    let path = sprintf @"inputs/%02i.txt" day  
-
-    if not (File.Exists path) then 
-        download path day 
-
-    if File.Exists path 
-    then
-        path
-        |> File.ReadAllLines
-        |> Seq.cache
-    else    
-        Seq.empty
+    sprintf @"inputs/%02i.txt" day  
+    |> File.ReadAllLines
+    |> Seq.cache
 
 let loadWith parser day = load day |> Seq.map parser
 
 let text (day: int) = 
-    let path = sprintf @"inputs/%02i.txt" day  
+    sprintf @"inputs/%02i.txt" day  
+    |> File.ReadAllText
+    |> fun s -> s.Trim()
 
-    if not (File.Exists path) then 
-        download path day 
-
-
-    if File.Exists path 
-    then
-        path
-        |> File.ReadAllText
-        |> fun s -> s.Trim()
-    else    
-        ""
 
