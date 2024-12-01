@@ -2,7 +2,8 @@ module AdventOfCode.``2017``.``12``
 
 #if INTERACTIVE
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
-#load @"../Lib/references.fsx"
+#load "../Lib/references.fsx"
+#time
 #endif
 
 open FsUnit.Xunit
@@ -12,15 +13,8 @@ open AdventOfCode.Lib
 let source = File.load 12
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = "Not Yet!"
+    [<Fact()>]
+    let ``puzzle 1 is correct`` () = Assert.Fail "Not solved yet!"
 
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
-    let ``puzzle 1 is correct`` () = ()
-
-    [<Fact(Skip = skip)>]
-    let ``puzzle 2 is correct`` () = ()
-
+    [<Fact()>]
+    let ``puzzle 2 is correct`` () = Assert.Fail "Not solved yet!"
