@@ -34,15 +34,12 @@ let puzzle_2 n =
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
     [<Literal>]
-    let skip = ""
+    let skip = "Slow Tests"
 
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () =
         source |> puzzle_1 |> should equal 1842613
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () =
         source |> puzzle_2 |> should equal 1424135

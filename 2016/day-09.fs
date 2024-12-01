@@ -50,16 +50,10 @@ let rec decompress' (s: string) =
 
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = ""
-
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () = 
         source |> decompress |> should equal 70186
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () = 
         source |> decompress' |> should equal 10915059201UL

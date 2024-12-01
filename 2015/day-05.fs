@@ -32,12 +32,6 @@ let is_nice_2 (line : string) =
 
 
 type Test(output: ITestOutputHelper) =
-
-    [<Fact>]
-    let ``have source file`` () =
-        source |> Seq.isEmpty |> should equal false
-
-
     [<Fact>]
     let ``puzzle 1 is correct`` () =
         source

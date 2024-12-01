@@ -33,13 +33,7 @@ let move (g: char [,]) f t =
 
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = ""
-
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () =
         let g = Grid.ofStrings source
 
@@ -51,7 +45,7 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
         |> should equal (Some 440)
 
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () =
         let g = Grid.ofStrings source
 

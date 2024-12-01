@@ -60,10 +60,6 @@ let second source =
     (indexOf toYou common) + (indexOf toSan common)
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Fact>]
-    let ``have source file`` () =  source |> should not' (equal Seq.empty)
-
-
     [<Theory>]
     [<InlineData("COM)B B)C C)D D)E E)F B)G G)H D)I E)J J)K K)L", 42)>]
     let testFirst (source: string, expected) =

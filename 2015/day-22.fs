@@ -173,9 +173,6 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
 
 
     [<Fact>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact>]
     let ``puzzle 1 is correct`` () =
         { empty with heroHp = 50; heroMana = 500; bossHp = 58; bossDmg = 9 }
         |> breathFirstSearch

@@ -23,7 +23,7 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
     let ``puzzle 2 is correct`` () = Assert.Fail ""Not solved yet!""
 "
 
-let year="2018"
+let year="2021"
 
 for d in 1..25 do 
     let day = sprintf "%02i" d

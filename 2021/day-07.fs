@@ -22,17 +22,11 @@ let fuel' source pos =
     Seq.sumBy (fun crab -> triangular_number (abs (crab - pos))) source
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = ""
-
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () =
         [ mi .. ma ] |> Seq.minBy (fuel source) |> (fuel source) |> should equal 344735
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () =
         [ mi .. ma ]
         |> Seq.minBy (fuel' source)

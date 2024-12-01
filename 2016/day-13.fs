@@ -48,9 +48,6 @@ let breadth_first start neighboors cost =
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
     [<Fact>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact>]
     let ``puzzle 1 is correct`` () =
         let start = 1, 1
         let num = 1350

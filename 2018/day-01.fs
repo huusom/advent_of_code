@@ -14,20 +14,14 @@ let source = File.load 01
 let data = source |> Seq.map (int) |> Array.ofSeq
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = ""
-
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () = 
         data
         |> Array.sum 
         |> should equal 553
 
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () = 
         let mutable i = 0
         let mutable freq = 0

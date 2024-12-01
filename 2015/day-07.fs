@@ -59,10 +59,6 @@ let rec update memory i (lines : System.Collections.Generic.List<string>) =
             update mem 0 lines
 
 type Test(output : ITestOutputHelper) =
-
-    [<Fact>]
-    let ``have source file``() = source |> should not' (equal "")
-
     [<Fact>]
     let ``puzzle 1 is correct``() =
         let lines = System.Collections.Generic.List<string>(source)

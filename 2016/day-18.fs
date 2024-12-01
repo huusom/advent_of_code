@@ -36,15 +36,9 @@ let rec count row total =
     | i -> count (next row) (total + counter row) (i - 1)
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = ""
-
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () = count source 0 40 |> should equal 2016
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () =
         count source 0 400000 |> should equal 19998750

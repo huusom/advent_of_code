@@ -118,25 +118,19 @@ let monkeys =
 
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = ""
-
     let monkeys =
         source
         |> Seq.chunkBySize 7
         |> Seq.map parse
         |> Seq.toArray
 
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () =
         let worry (b: BigInteger) = b / (bigint 3)
 
         monkeys |> exec worry 20 |> should equal 54036
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () =
         let modulo =
             monkeys

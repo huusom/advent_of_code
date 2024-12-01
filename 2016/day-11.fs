@@ -111,12 +111,6 @@ let errata factory =
 
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = ""
-
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
     [<Fact(Skip = "Slow")>]
     let ``puzzle 1 is correct`` () =
         let (_, _, steps) = source |> parse |> run

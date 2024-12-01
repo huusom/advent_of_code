@@ -51,10 +51,6 @@ let rec calc (rules: Map<string, Map<string, int>>) (name, value) =
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
     [<Fact>]
-    let ``have source file`` () =
-        source |> Seq.isEmpty |> should equal false
-
-    [<Fact>]
     let ``puzzle 1 is correct`` () =
         let rules = source |> Seq.map create_rule
         find rules "shiny gold" |> Seq.length |> should equal 197

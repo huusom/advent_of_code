@@ -45,17 +45,11 @@ let print dots =
 
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = ""
-
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () =
         actions |> Seq.take 1 |> Seq.fold fold dots |> Seq.length |> should equal 770
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () =
         let exptected =
             [ "####.###..#..#.####.#....###..###..###."

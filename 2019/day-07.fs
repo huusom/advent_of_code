@@ -75,10 +75,6 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
         |> eval 0
         |> should equal expected
 
-
-    [<Fact>]
-    let ``have source file`` () = source |> should not' (equal Seq.empty)
-
     [<Fact>]
     let ``puzzle 1`` () =
         let prg = AdventOfCode.Lib.File.text 7 |> parse

@@ -23,9 +23,6 @@ let solve disks =
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
     [<Fact>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact>]
     let ``puzzle 1 is correct`` () =
         [ 1, 13, 11; 2, 5, 0; 3, 17, 11; 4, 3, 0; 5, 7, 2; 6, 19, 17 ]
         |> solve

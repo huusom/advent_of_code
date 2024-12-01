@@ -36,19 +36,13 @@ let canvas =
     |> Seq.fold fold (System.Collections.Generic.Dictionary<int * int, int list>())
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = ""
-
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () = 
         canvas 
         |> Seq.sumBy (function KeyValue(_, [_]) -> 0 | _ -> 1) 
         |> should equal 113966
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () = 
         canvas
         |> Seq.choose (function KeyValue(_, [i]) -> Some(i) | _ -> None)

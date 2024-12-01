@@ -36,19 +36,13 @@ let remove polymer a  =
     polymer |> Seq.filter (fun c -> c <> a && c <> A)
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = ""
-
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () = 
         source
         |> solve
         |> should equal 11108 
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () = 
         [ byte 'a' .. byte 'z' ]
         |> Seq.map char 

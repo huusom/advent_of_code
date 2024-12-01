@@ -66,10 +66,6 @@ let path source =
     |> find (Set.ofList [ 0, 0 ])
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-
-    [<Fact>]
-    let ``have source file`` () = source |> should not' (be None)
-
     [<Fact>]
     let ``puzzle 1 is correct`` () =
         source

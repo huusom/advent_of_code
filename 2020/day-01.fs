@@ -25,10 +25,6 @@ let puzzle_2 =
     |> fun (a, (b, c)) -> a * b * c
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-
-    [<Fact>]
-    let ``have source file`` () =  source |> Seq.isEmpty |> should equal false
-
     [<Fact>]
     let ``puzzle 1 is correct`` () = puzzle_1 |> should equal 605364
 

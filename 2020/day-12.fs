@@ -78,11 +78,6 @@ let navigate ship =
 
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Fact>]
-    let ``have source file`` () =
-        source |> Seq.isEmpty |> should equal false
-
-
     let ``puzzle 1 is correct`` () =
         source
         |> Seq.map parse

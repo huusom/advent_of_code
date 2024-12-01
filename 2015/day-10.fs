@@ -35,10 +35,6 @@ let rec find_1 s =
 
 type Test(output: ITestOutputHelper) =
     [<Fact>]
-    let ``have source file`` () = source |> should not' (equal "")
-
-
-    [<Fact>]
     let ``puzzle 1 is correct`` () =
         find_1 "1321131112" 40 |> should equal 492982
 

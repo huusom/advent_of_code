@@ -57,13 +57,7 @@ let rec dropper coord goal filter (grid: SparseGrid.T) =
         | h :: _ -> dropper h goal filter grid)
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = ""
-
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () = 
         let grid = create source
         let abyss = grid.Keys |> Seq.maxBy snd |> snd |> (+) 2
@@ -75,7 +69,7 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
         Seq.unfold (dropper enter goal filter) grid |> Seq.sum |> should equal 779
         
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () = 
         let grid = create source
         let abyss = grid.Keys |> Seq.maxBy snd |> snd |> (+) 2

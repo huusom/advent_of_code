@@ -32,9 +32,6 @@ let rec calc2 (e:JsonElement) =
 
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Fact>]
-    let ``have source file`` () = source |> should not' (be None)
-
     [<Fact>]    
     let ``puzzle 1 is correct`` () =
         source 
@@ -44,7 +41,7 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
         |> should equal 119433
 
 
-    [<Fact(Skip = "Not Yet!")>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () =
         source
         |> JsonDocument.Parse

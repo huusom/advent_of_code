@@ -49,10 +49,6 @@ let puzzle_2 source =
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
     [<Fact>]
-    let ``have source file`` () =
-        source |> Seq.isEmpty |> should equal false
-
-    [<Fact>]
     let ``puzzle 1 is correct`` () = puzzle_1 source |> should equal 223
 
     [<Fact>]

@@ -29,9 +29,6 @@ let count_2 (line: string) =
 
 type Test(output: ITestOutputHelper) =
     [<Fact>]
-    let ``have source file`` () = source |> should not' (equal "")
-
-    [<Fact>]
     let ``puzzle 1 is correct`` () =
         let l1 = source |> Seq.sumBy String.length
         let l2 = source |> Seq.sumBy count_1

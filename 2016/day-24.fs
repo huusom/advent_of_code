@@ -71,13 +71,8 @@ let solve solver  =
 
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = ""
 
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact(Skip = slowTest)>]
     let ``puzzle 1 is correct`` () = 
         let memoize = System.Collections.Generic.Dictionary<char * char, int option >()
         { 
@@ -89,7 +84,7 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
         |> should equal (Some 448)
 
 
-    [<Fact(Skip = skip)>]
+    [<Fact(Skip = slowTest)>]
     let ``puzzle 2 is correct`` () =
         let memoize = System.Collections.Generic.Dictionary<char * char, int option >()
         { 

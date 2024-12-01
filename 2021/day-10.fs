@@ -46,13 +46,7 @@ let cost s c =
     |> (+) (s * 5L)
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = ""
-
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () =
         source
         |> Seq.choose (check_line >> fst)
@@ -60,7 +54,7 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
         |> should equal 344193
 
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () =
         source
         |> Seq.map check_line

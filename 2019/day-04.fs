@@ -34,9 +34,6 @@ let second number =
     x && y
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Fact>]
-    let ``have source file`` () =  source |> should not' (be None)
-
     [<Theory>]
     [<InlineData(111111, true)>]
     [<InlineData(223450, false)>]

@@ -48,13 +48,7 @@ let init input = input |> template |> Seq.pairwise |> weights
 let acc input = input |> template |> weights
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = ""
-
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () =
         let r = source |> rules
         let a = source |> acc
@@ -66,7 +60,7 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
         Seq.max v - Seq.min v |> should equal 2703L
 
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () =
         let r = source |> rules
         let a = source |> acc

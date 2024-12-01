@@ -65,18 +65,12 @@ let bfs hash state eval =
 
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = ""
-
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () =
         bfs "yjjvjgan" None (fun s h -> if Option.isNone s then Some(h.Substring(8)) else s)
         |> should equal (Some "RLDRUDRDDR")
 
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () =
         bfs "yjjvjgan" 0 (fun s h -> max s (h.Length - 8)) |> should equal 498

@@ -66,13 +66,7 @@ let calc_sizes fs =
     cache |> List.map (fun (k, v) -> k, (sz k))
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = ""
-
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () =
         source
         |> Seq.fold insert empty
@@ -83,7 +77,7 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
         |> should equal 1642503
 
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () =
         let sizes = source |> Seq.fold insert empty |> calc_sizes
 

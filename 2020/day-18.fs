@@ -83,12 +83,6 @@ let eval s =
 let calc shunt = tokenize >> parse shunt >> List.fold eval [] >> List.head
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = ""
-
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> Seq.isEmpty |> should equal false
-
     [<Fact>]
     let ``puzzle 1 is correct`` () =
         source |> Seq.sumBy (calc shunt_yard_1) |> should equal 14006719520523L

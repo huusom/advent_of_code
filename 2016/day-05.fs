@@ -43,16 +43,13 @@ let password2 input =
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
     [<Literal>]
-    let skip = ""
+    let skip = "Slow"
 
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () =
         password1 "reyedfim" |> should equal "F97C354D"
 
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () =
         password2 "reyedfim" |> should equal "863DDE27"

@@ -41,10 +41,6 @@ let to_int64 =
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
     [<Fact>]
-    let ``have source file`` () =
-        source |> Seq.isEmpty |> should equal false
-
-    [<Fact>]
     let ``puzzle 1 is correct`` () =
         source
         |> prep

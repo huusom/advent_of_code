@@ -46,7 +46,3 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
         Assert.Equal (e1, source |> Seq.sumBy first)
         Assert.Equal (e2, source |> Seq.sumBy second)    
 
-
-    [<Fact>]
-    let ``have source file`` () =  source |> should not' (be None)
-

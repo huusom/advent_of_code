@@ -19,13 +19,7 @@ let eval c =
 
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = ""
-
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () =
         source
         |> Seq.map (fun s -> Text.splitAt (s.Length / 2) s)
@@ -35,7 +29,7 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
         |> should equal 7817
 
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () =
         source
         |> Seq.chunkBySize 3

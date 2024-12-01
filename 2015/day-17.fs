@@ -20,9 +20,6 @@ let folder (a, b) l =
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
     [<Fact>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact>]
     let ``puzzle 1 is correct`` () =
         source
         |> Seq.map int

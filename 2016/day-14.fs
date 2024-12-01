@@ -80,14 +80,14 @@ let compute_pad salt stretch =
 
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    // [<Fact(Timeout = 5 * 1000)>]
-    [<Fact>]
+
+    [<Fact(Skip = slowTest)>]
     let ``puzzle 1 is correct`` () =
         compute_pad source 0
         |> List.item 63
         |> should equal 15035
 
-    [<Fact>]
+    [<Fact(Skip = slowTest)>]
     let ``puzzle 2 is correct`` () =
             compute_pad source 2016
             |> List.item 63

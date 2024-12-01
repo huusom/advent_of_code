@@ -154,11 +154,7 @@ let ``example is correct`` () =
     |> should equal 848
 
 
-
-let ``have source file`` () =
-    source |> Seq.isEmpty |> should equal false
-
-
+// TODO: What is this?
 let ``puzzle 1 is correct`` () =
     let cube = Cube.parse 8 source
 

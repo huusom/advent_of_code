@@ -93,9 +93,6 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
         |> should equal 12
 
     [<Fact>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact>]
     let ``puzzle 1 is correct`` () =
         source |> count_overlap lines |> should equal 5092
 

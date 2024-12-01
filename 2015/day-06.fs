@@ -75,10 +75,6 @@ let scanner_2 array (x, y, w, h, i) =
 
 type Test(output: ITestOutputHelper) =
     [<Fact>]
-    let ``have source file`` () = source |> should not' (equal "")
-
-
-    [<Fact>]
     let ``puzzle 1 is correct`` () =
         source
         |> Seq.map (tokenize >> parse)

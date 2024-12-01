@@ -60,9 +60,6 @@ let blocked cave path =
     | _ -> true
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = ""
-
     [<Fact>]
     let ``example 1`` () =
         let result =
@@ -80,11 +77,9 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
 
         result |> should equal 36
 
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () = source |> traverse List.contains |> should equal 4792
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () = source |> traverse blocked |> should equal 133360

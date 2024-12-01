@@ -60,19 +60,13 @@ let crateMover_9001 (crates: Stack []) (n, f, t) =
     crates
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = ""
-
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () = 
         source
         |> run crateMover_9000 10 
         |> should equal "CNSZFDVLJ"
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () =
         source
         |> run crateMover_9001 10 

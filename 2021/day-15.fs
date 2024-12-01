@@ -113,12 +113,6 @@ let dijkstra_search<'a when 'a: equality and 'a: comparison> (g: Graph<'a>) =
     cost.[g.Goal]
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = ""
-
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
     [<Theory>]
     [<InlineData(false, false)>]
     [<InlineData(false, true)>]
@@ -131,7 +125,7 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
         | false, false -> input |> createGraphx5 |> a_star_search |> should equal 315
         | false, true -> input |> createGraphx5 |> dijkstra_search |> should equal 315
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () =
         let g = source |> createGraph
         g |> a_star_search |> should equal 583

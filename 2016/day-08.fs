@@ -47,13 +47,7 @@ let step g l =
     g
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = ""
-
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () =
         source
         |> Seq.fold step (Array2D.create 6 50 '.')
@@ -63,7 +57,7 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
             | _ -> 0)
         |> should equal 128
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () =
         source
         |> Seq.fold step (Array2D.create 6 50 '.')

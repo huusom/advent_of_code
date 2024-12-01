@@ -95,13 +95,7 @@ let run halt prog =
     prog
     
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = ""
-
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact()>]
     let ``puzzle 1 is correct`` () = 
         let prog = 
             source
@@ -115,7 +109,7 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
         |> should equal 12800
 
 
-    [<Fact(Skip = skip)>]
+    [<Fact(Skip = "Slow")>]
     let ``puzzle 2 is correct`` () =
         let prog = 
             source

@@ -21,9 +21,6 @@ let fixCorners (game : Conway2D.Board) =
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
     [<Fact>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact>]
     let ``puzzle 1 is correct`` () =
         source
         |> array2D
@@ -34,7 +31,7 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
         |> snd
         |> should equal 814
 
-    [<Fact(Skip = "Not Yet!")>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () =
         source
         |> array2D

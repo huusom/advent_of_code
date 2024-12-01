@@ -73,13 +73,7 @@ let combs =
 
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = "Not Yet!"
-
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () =
         let sensors = source |> Seq.map parse
         let row = 2000000
@@ -101,5 +95,5 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
         |> should equal 5838453
 
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () = ()

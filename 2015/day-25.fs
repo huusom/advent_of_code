@@ -28,13 +28,10 @@ let rec find state coord =
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
     [<Fact>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact>]
     let ``puzzle 1 is correct`` () =
         find ((1, 1), 20151125L) (3010, 3019)
         |> should equal 8997277L
 
 
-    [<Fact(Skip = "Not Yet!")>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () = ()

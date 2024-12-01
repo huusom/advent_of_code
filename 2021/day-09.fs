@@ -95,13 +95,7 @@ let sum_of_low_points input =
 
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = ""
-
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () =
         source
         |> array2D
@@ -109,7 +103,7 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
         |> sum_of_low_points
         |> should equal 452
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () =
         source
         |> array2D

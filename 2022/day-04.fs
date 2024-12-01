@@ -38,13 +38,7 @@ let solve_2 (s1, s2) =
     Set.intersect s1 s2 |> Seq.isEmpty |> not
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = ""
-
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () =
         source
         |> parse
@@ -53,7 +47,7 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
         |> should equal 466
 
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () =
         source
         |> parse

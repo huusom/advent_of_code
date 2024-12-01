@@ -64,13 +64,10 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
     [<Literal>]
     let skip = ""
 
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () =
         password pad1 source |> should equal "19636"
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () =
         password pad2 source |> should equal "3CC43"

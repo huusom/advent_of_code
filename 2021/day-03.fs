@@ -41,9 +41,6 @@ let filter m (arr: int array seq) i =
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
     [<Fact>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact>]
     let ``puzzle 1 is correct`` () =
         let g = source |> bits |> to_int
         let e = source |> bits |> flip |> to_int

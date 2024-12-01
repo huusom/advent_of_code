@@ -61,13 +61,7 @@ let get_mappings nearby fields all =
 
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = ""
-
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> Seq.isEmpty |> should equal false
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () =
         source_nearby
         |> Seq.concat
@@ -77,7 +71,7 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
 
 
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () =
         let mapping = get_mappings source_nearby source_fields source_all
         // I did the reduction manually here.

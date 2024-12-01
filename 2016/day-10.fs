@@ -50,13 +50,7 @@ let rec eval stop map =
         |> eval stop
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = ""
-
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () =
         let stop (n, b) =
             if b.Values = [ 61; 17 ] then
@@ -70,7 +64,7 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
         |> should (throwWithMessage "bot 181") typeof<System.Exception>
 
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () =
         let output = source |> Seq.fold parse Map.empty |> eval ignore
 

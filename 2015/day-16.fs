@@ -1,8 +1,7 @@
 module AdventOfCode.``2015``.``16``
+
 #if INTERACTIVE
-
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
-
 #load @"../Lib/references.fsx"
 #endif
 
@@ -59,16 +58,12 @@ let valid tape =
     | point -> Set.contains point tape
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-
-    [<Fact>]
-    let ``have source file`` () = source |> should not' (be None)
-
     [<Fact>]
     let ``puzzle 1 is correct`` () =
         find (fun (_, s) -> Set.isSubset s tape)
         |> should equal "Sue 373"
 
-    [<Fact(Skip = "Not Yet!")>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () =
         find (fun (_, s) -> Seq.forall (valid tape) s)
-        |> should equal "Sue 373"
+        |> should equal "Sue 260"

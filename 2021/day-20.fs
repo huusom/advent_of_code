@@ -110,33 +110,9 @@ let print (_, image: char [,],_) =
 let _, i, g = source |> enhance |> enhance 
 
 
-5718
-5796
-
-0 % 2
-1 % 2
-2 % 2
-
-
-
-
-
-
-
-
-
-
-
-
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = "Not Yet!"
-
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () = ()
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () = ()

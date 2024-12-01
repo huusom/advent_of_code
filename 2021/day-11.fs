@@ -102,13 +102,7 @@ let find input =
 
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = ""
-
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () =
         [ 0 .. 100 ]
         |> List.mapFold (fun state _ -> next state) source
@@ -116,5 +110,5 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
         |> Seq.sum
         |> should equal 1640
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () = source |> find |> should equal 312

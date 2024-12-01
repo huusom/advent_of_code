@@ -70,13 +70,7 @@ let rec compare =
         | RB, LB -> true
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = ""
-
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () =
         source
         |> Seq.chunkBySize 3
@@ -87,7 +81,7 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
         |> Seq.sum
         |> should equal 5882
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () =
         let comparer left right = if compare (left, right) then -1 else 1
 

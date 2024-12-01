@@ -27,6 +27,7 @@ let decode =
     | 'D' -> [ 1; 1; 0; 1 ]
     | 'E' -> [ 1; 1; 1; 0 ]
     | 'F' -> [ 1; 1; 1; 1 ]
+    | x -> huh x 
 
 
 let source = File.text 16 |> Seq.collect decode |> Array.ofSeq
@@ -95,6 +96,7 @@ let rec parse input =
             [ 1 .. c ] |> List.mapFold (fun i _ -> parse i |> Option.get) input.[18..]
 
         Some(Operator(v, t, sp), i)
+    | x -> huh x 
 
 
 
@@ -114,6 +116,7 @@ let rec eval =
     | Operator (_, 5L, [ p0; p1 ]) -> if (eval p0) > (eval p1) then 1L else 0L
     | Operator (_, 6L, [ p0; p1 ]) -> if (eval p0) < (eval p1) then 1L else 0L
     | Operator (_, 7L, [ p0; p1 ]) -> if (eval p0) = (eval p1) then 1L else 0L
+    | x -> huh x 
 
 
 
@@ -121,9 +124,6 @@ let rec eval =
 
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = ""
-
     [<Theory>]
     [<InlineData("D2FE28", 6L)>]
     [<InlineData("38006F45291200", 9L)>]
@@ -140,13 +140,10 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
         |> Seq.sumBy version
         |> should equal expected
 
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () =
         source |> Seq.unfold parse |> Seq.head |> version |> should equal 925L
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () =
         source |> Seq.unfold parse |> Seq.head |> eval |> should equal 342997120375L

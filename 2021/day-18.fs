@@ -94,9 +94,6 @@ let rec magnitude =
 
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = ""
-
     [<Theory>]
     [<InlineData("[[[[[9,8],1],2],3],4]", "[[[[0,9],2],3],4]")>]
     [<InlineData("[7,[6,[5,[4,[3,2]]]]]", "[7,[6,[5,[7,0]]]]")>]
@@ -111,10 +108,7 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
         |> should equal expected
 
 
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () = 
         source
         |> Seq.map parse
@@ -122,7 +116,7 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
         |> magnitude
         |> should equal 4033   
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () = 
         source
         |> Seq.allPairs source

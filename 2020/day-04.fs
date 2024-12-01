@@ -53,10 +53,6 @@ let is_valid_2 = Map.toSeq >> Seq.forall rules
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
     [<Fact>]
-    let ``have source file`` () =
-        source |> Seq.isEmpty |> should equal false
-
-    [<Fact>]
     let ``puzzle 1 is correct`` () =
         source
         |> Seq.fold parse []

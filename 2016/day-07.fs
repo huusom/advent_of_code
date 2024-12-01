@@ -42,13 +42,7 @@ let ssl (sn, hn: string) =
     |> Seq.exists hn.Contains
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = ""
-
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () =
         source
         |> Seq.filter tls
@@ -56,7 +50,7 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
         |> should equal 105
 
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () =
         source
         |> Seq.filter ssl

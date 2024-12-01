@@ -40,13 +40,7 @@ let calc d =
 
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = ""
-
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () = 
         seq {
             for dx in 2 .. 164 do
@@ -58,7 +52,7 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
         |> should equal 9730
 
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () =
         seq {
             for dx in 2 .. 164 do

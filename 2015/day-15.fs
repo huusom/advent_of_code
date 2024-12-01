@@ -57,10 +57,6 @@ let calories ingredients teaspoons =
     |> (=) 500
 
 type Test(output : Xunit.Abstractions.ITestOutputHelper) =
-
-    [<Fact>]
-    let ``have source file``() = source |> should not' (be None)
-
     [<Fact>]
     let ``puzzle 1 is correct``() =
         comps

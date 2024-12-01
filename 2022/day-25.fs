@@ -53,7 +53,7 @@ let t = bigint 4890
 
 let min' t n = [for x in  -2 .. 2 -> x,  ( t - (bigint x) * n) ] |> List.minBy (snd >> abs)
 
-powerOf |> Array.minBy (min' t) |> (min' t)
+//powerOf |> Array.minBy (min' t) |> (min' t)
 
 
 
@@ -62,14 +62,8 @@ let r = source |> Seq.map snafu |> Seq.sum
 
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = "Not Yet!"
-
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () = ()
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () = ()

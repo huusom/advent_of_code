@@ -45,10 +45,7 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
     [<Literal>]
     let skip = ""
 
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 1 is correct`` () =
         source
         |> Seq.map parse
@@ -57,7 +54,7 @@ type Test(output: Xunit.Abstractions.ITestOutputHelper) =
         |> should equal 185371
 
 
-    [<Fact(Skip = skip)>]
+    [<Fact>]
     let ``puzzle 2 is correct`` () = 
         source
         |> Seq.map parse

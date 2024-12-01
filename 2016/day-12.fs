@@ -65,20 +65,14 @@ let errata memory =
     memory
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
-    [<Literal>]
-    let skip = ""
-
-    [<Fact(Skip = skip)>]
-    let ``have source file`` () = source |> should not' (be None)
-
-    [<Fact(Skip = "slow")>]
+    [<Fact(Skip = slowTest)>]
     let ``puzzle 1 is correct`` () = 
         Array.zeroCreate<int> 5 
         |> eval
         |> Array.head
         |> should equal 318117
 
-    [<Fact(Skip = "very slow")>]
+    [<Fact(Skip = slowTest)>]
     let ``puzzle 2 is correct`` () = 
         Array.zeroCreate<int> 5 
         |> errata

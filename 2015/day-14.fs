@@ -38,11 +38,7 @@ let first reindeers time =
     |> Seq.map fst
 
 type Test(output : Xunit.Abstractions.ITestOutputHelper) =
-
     [<Fact>]
-    let ``have source file``() = source |> should not' (be None)
-
-    [<Fact(Skip = "Not Yet!")>]
     let ``puzzle 1 is correct``() =
         source
         |> Seq.map parse
@@ -51,7 +47,7 @@ type Test(output : Xunit.Abstractions.ITestOutputHelper) =
         |> snd
         |> should equal 2655
 
-    [<Fact(Skip = "Not Yet!")>]
+    [<Fact>]
     let ``puzzle 2 is correct``() =
         let reindeers = source |> Seq.map parse
         seq { 1..2503 }

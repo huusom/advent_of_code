@@ -3,6 +3,7 @@ module AdventOfCode.Lib.Utils
 
 open System.Text.RegularExpressions
 
+let [<Literal>] slowTest = "Slow Test"
 let huh a = failwithf "Huh: '%A'?" a
 let nl = '\n'
 

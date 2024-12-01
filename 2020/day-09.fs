@@ -52,10 +52,6 @@ let search target input =
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
     [<Fact>]
-    let ``have source file``  =
-        source |> Seq.isEmpty |> should equal false
-
-    [<Fact>]
     let ``puzzle 1 is correct``  =
         source |> find 25 |> should equal 14360655
 

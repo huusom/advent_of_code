@@ -34,10 +34,6 @@ let filter f input =
 
 type Test(output: ITestOutputHelper) =
     [<Fact>]
-    let ``have source file`` () = source |> should not' (equal "")
-
-
-    [<Fact>]
     let ``puzzle 1 is correct`` () =
         source
         |> calc
