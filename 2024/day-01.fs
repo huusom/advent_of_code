@@ -12,14 +12,6 @@ open AdventOfCode.Lib
 
 let source = File.load 01
 
-let test = 
-    @"3   4
-4   3
-2   5
-1   3
-3   9
-3   3"  |> Text.splitOn nl 
-
 let parse input =
     input
     |> Seq.map (function | Rx @"(\d+)\s+(\d+)" [Int a; Int b] -> (a, b) | x -> huh x)
@@ -39,7 +31,7 @@ let solve_2 (l,r) =
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
     [<Fact()>]
     let ``puzzle 1 is correct`` () = 
-        source
+        source 
         |> parse 
         |> Seq.toList 
         |> List.unzip 
