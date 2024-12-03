@@ -1,17 +1,15 @@
 module AdventOfCode.``2020``.``04``
 
-open FsUnit.Xunit
-open Xunit
-
-open System.Text.RegularExpressions
-open AdventOfCode.Lib
-
 #if INTERACTIVE
 #load @"../Lib/references.fsx"
 System.Environment.CurrentDirectory <- __SOURCE_DIRECTORY__
 #endif
 
-let source = AdventOfCode.Lib.File.load 4
+open FsUnit.Xunit
+open Xunit
+open AdventOfCode.Lib
+
+let source = File.load 4
 
 let add map (token:string) =
     let kv = token |> Text.splitOn ':'
@@ -37,9 +35,9 @@ let rules kv =
         | (v, "cm") -> v |> between 150 193
         | (v, "in") -> v |> between 59 76
         | _ -> false
-    | ("hcl", h) -> h =~ "^#[0-9a-f]{6}$"  //Regex.IsMatch(h, "^#[0-9a-f]{6}$")
-    | ("ecl", e) -> e =~ "^(amb|blu|brn|gry|grn|hzl|oth)$"
-    | ("pid", p) -> p =~ "^\d{9}$"
+    | ("hcl", h) -> "^#[0-9a-f]{6}$" =~ h //Regex.IsMatch(h, "^#[0-9a-f]{6}$")
+    | ("ecl", e) -> "^(amb|blu|brn|gry|grn|hzl|oth)$" =~e 
+    | ("pid", p) -> @"^\d{9}$" =~p 
     | ("cid", _) -> true
     | _ -> false
 

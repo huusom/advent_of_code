@@ -13,8 +13,8 @@ let source = File.load 19
 
 type Test(output: Xunit.Abstractions.ITestOutputHelper) =
     [<Fact>]
-    let ``puzzle 1 is correct`` () = ()
+    let ``puzzle 1 is correct`` () = Assert.Fail "Not solved yet!"
 
     [<Fact>]
-    let ``puzzle 2 is correct`` () = ()
+    let ``puzzle 2 is correct`` () = Assert.Fail "Not solved yet!"
 
