@@ -1,0 +1,14 @@
+# .NET build artifacts
+bin/
+obj/
+
+# Puzzle inputs are personal to my account (AoC rules: don't redistribute).
+# They are fetched automatically by Lib/File.fsx.
+input/
+inputs/
+
+# Secrets (AOC_SESSION_TOKEN)
+.devcontainer/devcontainer.env
+
+# Current year — not ready yet
+2026/
